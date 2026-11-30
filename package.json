@@ -1,0 +1,21 @@
+{
+  "name": "saifidridi-stock-dz",
+  "version": "1.0.0",
+  "description": "SAIFIDRIDI STOCK DZ SaaS MVP for industrial spare parts inventory, ABC-VED classification, and reorder-point prediction.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/verify.js",
+    "ai:demo": "python ai/reorder_predictor.py"
+  },
+  "keywords": [
+    "inventory",
+    "supply-chain",
+    "abc-ved",
+    "sonatrach",
+    "predictive-analytics"
+  ],
+  "author": "SAIFIDRIDI STOCK DZ",
+  "license": "MIT"
+}
+

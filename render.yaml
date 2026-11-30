@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: saifidridi-stock-dz
+    runtime: node
+    plan: free
+    buildCommand: node tests/verify.js
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
