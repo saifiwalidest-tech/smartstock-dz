@@ -1681,6 +1681,8 @@ canvas {
 .cad3d-viewport {
   cursor: grab;
   padding: 0;
+  min-height: 410px;
+  display: block;
 }
 
 .cad3d-viewport:active {
@@ -1690,8 +1692,365 @@ canvas {
 .cad3d-canvas {
   width: 100%;
   height: 100%;
-  max-height: 360px;
   display: block;
+}
+
+/* --- Inkworks Technical Drafting Sheet (3D Stage) --- */
+.ink-sheet {
+  --ink-paper: #f8f9fb;
+  --ink-line: #161b26;
+  --ink-muted: #4a5263;
+  --ink-rule: #cfd6e0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 430px;
+  background-color: var(--ink-paper);
+  background-image:
+    linear-gradient(to right, rgba(70, 110, 160, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(70, 110, 160, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(70, 110, 160, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(70, 110, 160, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  border: 1.5px solid var(--ink-line);
+  border-radius: 6px;
+  overflow: hidden;
+  color: var(--ink-line);
+  user-select: none;
+}
+
+.ink-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ink-rule);
+  background: rgba(248, 249, 251, 0.92);
+  z-index: 4;
+}
+
+.ink-stamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.ink-fig-tag {
+  background: var(--ink-line);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 2px 6px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.ink-fig-code {
+  font-weight: 700;
+  color: var(--ink-line);
+}
+
+.ink-fig-std {
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.ink-layer-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ink-tog {
+  border: 1px solid var(--ink-rule);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.12s ease;
+}
+
+.ink-tog.on {
+  background: var(--ink-line);
+  color: #ffffff;
+  border-color: var(--ink-line);
+}
+
+.ink-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 290px;
+  overflow: hidden;
+}
+
+.ink-leaders-svg,
+.ink-callouts-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ink-leaders-svg {
+  z-index: 2;
+}
+
+.ink-callouts-layer {
+  z-index: 3;
+}
+
+.ink-callout {
+  position: absolute;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--ink-line);
+  padding: 2px 7px 2px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-line);
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(22, 27, 38, 0.08);
+  transition: opacity 0.15s ease, background 0.12s ease;
+}
+
+.ink-callout.left {
+  transform: translate(-100%, -50%);
+  flex-direction: row-reverse;
+  padding: 2px 3px 2px 7px;
+}
+
+.ink-callout.active,
+.ink-callout:hover {
+  background: #161b26;
+  color: #ffffff;
+}
+
+.ink-bn {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--ink-line);
+  color: #ffffff;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ink-callout.active .ink-bn,
+.ink-callout:hover .ink-bn {
+  background: #e5482f;
+}
+
+.ink-phase-pill {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--ink-rule);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 4;
+  backdrop-filter: blur(4px);
+}
+
+.ink-phase-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2f7de1;
+  flex-shrink: 0;
+}
+
+.ink-phase-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ink-phase-name {
+  font-size: 11.5px;
+  color: var(--ink-line);
+}
+
+.ink-phase-desc {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ink-readouts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-ro em {
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+.ink-ro.on b {
+  color: #2f7de1;
+}
+
+.ink-ro.hot b {
+  color: #e5482f;
+}
+
+.ink-orbit-hint {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: 10px;
+  color: #8a93a3;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ink-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--ink-rule);
+  background: rgba(248, 249, 251, 0.96);
+  z-index: 4;
+}
+
+.ink-transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ink-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-line);
+  background: #ffffff;
+  color: var(--ink-line);
+  font-size: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ink-btn.on {
+  background: var(--ink-line);
+  color: #ffffff;
+}
+
+.ink-scrubber-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.ink-scrubber {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  border: 1px solid var(--ink-line);
+  background: #ffffff;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+
+.ink-scrubber-segs {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.ink-seg {
+  display: block;
+  height: 100%;
+  opacity: 0.85;
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.ink-scrubber-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: var(--ink-line);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ink-speed-seg {
+  display: inline-flex;
+  border: 1px solid var(--ink-line);
+}
+
+.ink-spd {
+  border: 0;
+  border-right: 1px solid var(--ink-rule);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.ink-spd:last-child {
+  border-right: 0;
+}
+
+.ink-spd.on {
+  background: var(--ink-line);
+  color: #ffffff;
+}
+
+.ink-theta-readout {
+  min-width: 34px;
+  text-align: right;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .ink-fig-std,
+  .ink-phase-desc,
+  .ink-readouts {
+    display: none;
+  }
 }
 
 /* --- Tags, BOM Readiness, Stock Stepper & Workflow Actions --- */

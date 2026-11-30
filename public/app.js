@@ -1740,6 +1740,9 @@ function highlightHotspot(spotId, spotData, isClick = false) {
       <span>${escapeHtml(spotData.note)}</span>
     `;
   }
+  if (state.cad3dController && state.cad3dController.highlightCallout) {
+    state.cad3dController.highlightCallout(spotId);
+  }
 }
 
 function closeDrawingModal() {
@@ -2840,6 +2843,13 @@ function normalizeDrawingCode(value) {
 }
 
 function exportDrawingAsPng() {
+  if (state.modalViewMode === "3d" && state.cad3dController && state.cad3dController.exportPng) {
+    const code = (document.getElementById("drawingModalMeta").textContent || "cad3d").split("·")[0].trim();
+    if (state.cad3dController.exportPng(`${code}-inkworks-3d.png`)) {
+      showImportResult("تم تصدير اللوحة ثلاثية الأبعاد (Inkworks) بصيغة PNG.");
+      return;
+    }
+  }
   const svg = document.querySelector("#drawingModalCanvas svg");
   if (!svg) return;
 
