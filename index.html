@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAIFIDRIDI STOCK DZ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="brand-mark">S</span>
+          <div>
+          <strong>SAIFIDRIDI STOCK DZ</strong>
+          <small>منصة SaaS متعددة الشركات لإدارة المخزون والمشتريات</small>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">دخول</button>
+          <button class="auth-tab" data-auth-tab="manager">تسجيل مدير شركة</button>
+          <button class="auth-tab" data-auth-tab="employee">انضمام بكود شركة</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active">
+          <label>البريد الإلكتروني<input name="email" type="email" required /></label>
+          <label>الرقم السري<input name="password" type="password" required /></label>
+          <button class="primary-button" type="submit">الدخول إلى المنصة</button>
+          <button id="demoLoginBtn" class="secondary-button demo-login-btn" type="button">⚡ دخول تجريبي فوري (القالب الصناعي + CAD 3D)</button>
+        </form>
+
+        <form id="managerSignupForm" class="auth-form">
+          <label>اسم الشركة<input name="companyName" required placeholder="مثال: مؤسسة إنتاجية أو خدماتية" /></label>
+          <label>نوع النشاط<select name="sector" required>
+            <option value="industrial">إنتاج / صناعة / صيانة</option>
+            <option value="services">خدمات ومكاتب</option>
+            <option value="commercial">تجارة وتوزيع</option>
+            <option value="hospitality">فنادق ومطاعم</option>
+            <option value="healthcare">صحة ومخابر</option>
+            <option value="other">نشاط آخر</option>
+          </select></label>
+          <label>اسم المدير<input name="fullName" required /></label>
+          <label>البريد الإلكتروني<input name="email" type="email" required /></label>
+          <label>الرقم السري<input name="password" type="password" required minlength="4" /></label>
+          <button class="primary-button" type="submit">إنشاء شركة وتوليد كود</button>
+        </form>
+
+        <form id="employeeSignupForm" class="auth-form">
+          <label>كود الشركة<input name="companyCode" required placeholder="مثال: SDZ-AB12CD" /></label>
+          <label>الاسم الكامل<input name="fullName" required /></label>
+          <label>البريد الإلكتروني<input name="email" type="email" required /></label>
+          <label>الرقم السري<input name="password" type="password" required minlength="4" /></label>
+          <button class="primary-button" type="submit">الانضمام للشركة</button>
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>SAIFIDRIDI STOCK DZ</strong>
+          <small>Multi-Company Inventory SaaS</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-view="dashboard">لوحة القيادة</button>
+        <button class="nav-item" data-view="catalog">كتالوج المخزون</button>
+        <button class="nav-item" data-view="lifecycle">دورة حياة القطع</button>
+        <button class="nav-item" data-view="procurement">المشتريات والجرد</button>
+        <button class="nav-item" data-view="matrix">مصفوفة ABC-VED</button>
+        <button class="nav-item" data-view="parts">قطع الغيار</button>
+        <button class="nav-item" data-view="workflow">الموافقات</button>
+        <button class="nav-item" data-view="reports">التقارير</button>
+      </nav>
+
+      <section class="role-panel">
+        <div class="tenant-card">
+          <span>الشركة الحالية</span>
+          <strong id="currentCompanyName">-</strong>
+          <small>كود الشركة: <b id="currentCompanyCode">-</b></small>
+          <button id="copyCompanyCodeBtn" class="mini-button">نسخ الكود</button>
+          <button id="logoutBtn" class="mini-button danger">تسجيل الخروج</button>
+        </div>
+        <label for="roleSelect">واجهة المستخدم</label>
+        <select id="roleSelect"></select>
+        <div id="rolePermissionsBadge" class="role-permissions-badge"></div>
+      </section>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">منصة ذكية لإدارة المخزون والمشتريات للشركات الإنتاجية والخدماتية</p>
+          <h1 id="pageTitle">لوحة القيادة</h1>
+        </div>
+        <div class="top-actions">
+          <button id="printInterfaceBtn" class="secondary-button">طباعة الواجهة</button>
+          <button id="printContentBtn" class="secondary-button">طباعة المحتوى</button>
+          <button id="exportReportBtn" class="primary-button">تصدير التقرير</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="kpi-grid">
+          <article class="kpi">
+            <span>عدد القطع</span>
+            <strong id="partsCount">0</strong>
+          </article>
+          <article class="kpi">
+            <span>قيمة المخزون</span>
+            <strong id="inventoryValue">0 DZD</strong>
+          </article>
+          <article class="kpi">
+            <span>المخزون الراكد</span>
+            <strong id="stagnantRatio">0%</strong>
+          </article>
+          <article class="kpi danger">
+            <span>تنبيهات عالية</span>
+            <strong id="highAlerts">0</strong>
+          </article>
+        </div>
+
+        <section id="scopePanel" class="scope-panel">
+          <article>
+            <strong>منصة عامة</strong>
+            <span>تصلح لشركات الإنتاج، الخدمات، التجارة، الصحة، الضيافة، والصيانة.</span>
+          </article>
+          <article>
+            <strong>قوالب حسب النشاط</strong>
+            <span>كل شركة تبدأ بقالب مناسب ثم تضيف مخزونها وملفات Excel الخاصة بها.</span>
+          </article>
+          <article>
+            <strong>عزل كامل للبيانات</strong>
+            <span>كل شركة تملك كودا ومستخدمين ومخزونا مستقلا عن باقي الشركات.</span>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section id="dashboardAlertsPanel" class="panel wide">
+            <div class="panel-head">
+              <div>
+                <h2>تنبيهات إعادة الطلب</h2>
+                <span>حسب الاستهلاك، فترة التوريد، وحيوية القطعة</span>
+              </div>
+              <button class="print-panel-button" data-print-target="dashboardAlertsPanel">طباعة</button>
+            </div>
+            <div id="alertsList" class="alerts-list"></div>
+          </section>
+
+          <section id="riskPanel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>توزيع الخطر</h2>
+                <span>ABC-VED</span>
+              </div>
+              <button class="print-panel-button" data-print-target="riskPanel">طباعة</button>
+            </div>
+            <canvas id="riskChart" width="460" height="280"></canvas>
+          </section>
+        </div>
+      </section>
+
+      <section id="catalog" class="view">
+        <section id="catalogPanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>كتالوج المخزون حسب نشاط الشركة</h2>
+              <span>قطع غيار، مواد إنتاج، لوازم خدمات، مستهلكات، معدات، وسلامة</span>
+            </div>
+            <button class="print-panel-button" data-print-target="catalogPanel">طباعة</button>
+          </div>
+          <div class="catalog-toolbar">
+            <input id="catalogSearch" type="search" placeholder="بحث باسم القطعة أو التصنيف..." />
+            <select id="catalogFilter"></select>
+          </div>
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </section>
+      </section>
+
+      <section id="lifecycle" class="view">
+        <section id="lifecyclePanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>دورة حياة القطع حسب المصنع المنتج</h2>
+              <span>تحويل توصيات المصنع وساعات التشغيل إلى قرارات إعادة طلب قبل بلوغ مخزون الأمان</span>
+            </div>
+            <button class="print-panel-button" data-print-target="lifecyclePanel">طباعة</button>
+          </div>
+
+          <div class="lifecycle-summary">
+            <article>
+              <strong>العمر التشغيلي</strong>
+              <span>ساعات تشغيل أو سنوات تقويمية حسب طبيعة القطعة</span>
+            </article>
+            <article>
+              <strong>نمط الاستبدال</strong>
+              <span>مخطط، حسب الحالة، أو عند كل تفكيك</span>
+            </article>
+            <article>
+              <strong>نافذة الشراء</strong>
+              <span>تبدأ قبل نهاية العمر بمقدار فترة التوريد وهامش الخطر</span>
+            </article>
+          </div>
+
+          <div class="catalog-toolbar">
+            <input id="lifecycleSearch" type="search" placeholder="بحث في دورة حياة القطعة أو المصنع..." />
+            <select id="lifecycleFilter"></select>
+          </div>
+
+          <div id="lifecycleGrid" class="lifecycle-grid"></div>
+        </section>
+      </section>
+
+      <section id="procurement" class="view">
+        <div class="procurement-layout">
+          <section id="purchasePanel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>إضافة قطعة عند الشراء</h2>
+                <span>إدخال يدوي للكمية والسعر مع تصنيف ذكي تلقائي</span>
+              </div>
+              <button class="print-panel-button" data-print-target="purchasePanel">طباعة</button>
+            </div>
+
+            <form id="purchaseForm" class="data-form">
+              <label>كود القطعة<input name="code" required placeholder="PMP-SEAL-041" /></label>
+              <label>الاسم التقني<input name="name" required placeholder="Mechanical seal kit" /></label>
+              <label>الاسم العربي<input name="arabicName" required placeholder="طقم أختام ميكانيكية" /></label>
+              <label>النظام<select name="system" required></select></label>
+              <label>المصنع / المنتج<input name="manufacturer" required placeholder="Siemens / Baker Hughes" /></label>
+              <label>المورد<select name="supplierId" required></select></label>
+              <label>كود الرسم<select name="drawingCode">
+                <option value="">تلقائي حسب الصنف</option>
+                <option value="pump">Pump</option>
+                <option value="impeller">Impeller</option>
+                <option value="seal">Seal</option>
+                <option value="compressor">Compressor</option>
+                <option value="breaker">Breaker</option>
+                <option value="electric">Electric Panel</option>
+                <option value="transmitter">Transmitter</option>
+                <option value="instrument">Instrument</option>
+                <option value="safety">Safety</option>
+                <option value="generic">Generic</option>
+              </select></label>
+              <label>VED<select name="vedClass" required>
+                <option value="VITAL">Vital - حيوية</option>
+                <option value="ESSENTIAL">Essential - ضرورية</option>
+                <option value="DESIRABLE">Desirable - ثانوية</option>
+              </select></label>
+              <label>الكمية المشتراة<input name="quantity" required type="number" min="1" value="1" /></label>
+              <label>سعر الوحدة<input name="unitPrice" required type="number" min="0" value="0" /></label>
+              <label>الاستهلاك السنوي المتوقع<input name="annualConsumptionQty" type="number" min="0" value="12" /></label>
+              <label>مخزون الأمان<input name="safetyStock" type="number" min="0" value="3" /></label>
+              <label>فترة التوريد بالأيام<input name="averageLeadTimeDays" type="number" min="1" value="30" /></label>
+              <label>ملاحظة<input name="note" placeholder="سبب الشراء أو ملاحظة تشغيلية" /></label>
+              <button class="primary-button" type="submit">حفظ وتصنيف القطعة</button>
+            </form>
+          </section>
+
+          <section id="importPanel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>استيراد ملف Excel</h2>
+                <span>يدعم ملف CSV محفوظ من Excel، ويضع كل قطعة في تصنيفها الصحيح</span>
+              </div>
+              <button class="print-panel-button" data-print-target="importPanel">طباعة</button>
+            </div>
+            <div class="import-box">
+              <input id="excelFileInput" type="file" accept=".csv,.txt" />
+              <button id="downloadTemplateBtn" class="secondary-button" type="button">تحميل نموذج Excel CSV</button>
+              <p>الأعمدة: code, name, arabicName, system, manufacturer, supplier, vedClass, quantity, unitPrice, annualConsumptionQty, safetyStock, leadTimeDays, note</p>
+            </div>
+            <div id="importResult" class="import-result"></div>
+          </section>
+        </div>
+
+        <section id="inventoryPanel" class="panel inventory-panel">
+          <div class="panel-head">
+            <div>
+              <h2>الجرد الشهري الذكي</h2>
+              <span>مدة تغطية المخزون، وقت إعادة الطلب، ومؤشر الاستبدال في موعده</span>
+            </div>
+            <button class="print-panel-button" data-print-target="inventoryPanel">طباعة</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>القطعة</th>
+                  <th>التصنيف</th>
+                  <th>المخزون</th>
+                  <th>تغطية المخزون</th>
+                  <th>نقطة الطلب</th>
+                  <th>نافذة الشراء</th>
+                  <th>الإجراء المقترح</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyInventoryTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="matrix" class="view">
+        <section id="matrixPanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>المصفوفة التفاعلية</h2>
+              <span>تحديد الرقابة اليومية، المخزون الوقائي، والتصفية من المخزون الراكد</span>
+            </div>
+            <button class="print-panel-button" data-print-target="matrixPanel">طباعة</button>
+          </div>
+          <div class="abc-guide">
+            <h3>كيف نفهم مصفوفة ABC-VED؟</h3>
+            <p><b>A/B/C</b> تعني القيمة والاستهلاك السنوي. <b>V/E/D</b> تعني أهمية القطعة في استمرارية العمل.</p>
+            <div class="abc-guide-grid">
+              <article><strong>A-V</strong><span>أعلى أولوية: قيمة عالية + قطعة حيوية. متابعة يومية وشراء مبكر.</span></article>
+              <article><strong>B-V / C-V</strong><span>قد تكون أقل تكلفة، لكنها لا تقبل النفاد لأنها توقف الإنتاج أو الخدمة.</span></article>
+              <article><strong>A-E / B-E</strong><span>ضرورية للعمل الطبيعي. تخطيط شهري وربط قوي بفترة التوريد.</span></article>
+              <article><strong>C-D</strong><span>منخفضة التأثير. الهدف تقليل الركود وضبط حد أقصى للمخزون.</span></article>
+            </div>
+          </div>
+          <div id="matrixGrid" class="matrix-grid"></div>
+        </section>
+      </section>
+
+      <section id="parts" class="view">
+        <section id="partsPanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>سجل قطع الغيار والمخططات التوضيحية</h2>
+              <span>الشراء، التخزين، الاستخدام، التحويل، الجرد، والأشكال الهندسية</span>
+            </div>
+            <button class="print-panel-button" data-print-target="partsPanel">طباعة</button>
+          </div>
+
+          <!-- Quick Category Bar with Visual Icons -->
+          <div class="parts-category-bar" id="partsCategoryBar"></div>
+
+          <div class="parts-toolbar">
+            <input id="partsSearch" type="search" placeholder="بحث باسم القطعة، الكود، النظام، أو المصنع..." />
+            <select id="partsCategorySelect"></select>
+            <button id="openAllDrawingsBtn" class="secondary-button" type="button">معرض الرسوم التوضيحية</button>
+            <span class="parts-table-hint">💡 اضغط على أي صف أو شكل توضيحي لفتح نافذة الرسم التوضيحي والمواصفات الفنية للقطعة</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="parts-table-interactive">
+              <thead>
+                <tr>
+                  <th>الشكل التوضيحي</th>
+                  <th>الكود</th>
+                  <th>القطعة</th>
+                  <th>النظام</th>
+                  <th>المورد</th>
+                  <th>المخزون</th>
+                  <th>ABC-VED</th>
+                  <th>نقطة الطلب</th>
+                  <th>السياسة والإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="partsTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="workflow" class="view">
+        <div class="section-toolbar">
+          <button id="newWorkflowBtn" class="primary-button" type="button">+ إنشاء طلب شراء</button>
+          <button class="print-panel-button" data-print-target="workflow">طباعة مسار الموافقات</button>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-step active" data-stage="REQUESTED">
+            <span>1</span>
+            <h3>طلب شراء</h3>
+            <p>قسم التموين يرفع الطلب بعد ظهور التنبيه الذكي للقطع الحيوية.</p>
+          </article>
+          <article class="workflow-step active" data-stage="DOCUMENT_CHECK">
+            <span>2</span>
+            <h3>فحص الوثائق</h3>
+            <p>مصلحة الموافقات تتحقق من الوثائق الإدارية والفنية وشروط المورد.</p>
+          </article>
+          <article class="workflow-step" data-stage="APPROVED">
+            <span>3</span>
+            <h3>اعتماد رسمي</h3>
+            <p>مدير سلسلة التوريد يعتمد الطلب حسب الخطر، القيمة، وفترة التوريد.</p>
+          </article>
+          <article class="workflow-step" data-stage="ORDERED">
+            <span>4</span>
+            <h3>أمر شراء واستلام</h3>
+            <p>إرسال الطلب إلى المورد وتتبع النقل حتى الاستلام وتحديث المخزون تلقائياً.</p>
+          </article>
+        </div>
+
+        <section id="workflowRequestsPanel" class="panel inventory-panel">
+          <div class="panel-head">
+            <div>
+              <h2>طلبات الشراء الجارية</h2>
+              <span>تتبع حالة كل طلب، تمريره للمرحلة التالية، وتحديث المخزون فور الاستلام</span>
+            </div>
+            <span id="workflowCountBadge" class="drawing-modal-badge">0 طلب</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>القطعة</th>
+                  <th>الكمية</th>
+                  <th>التكلفة التقديرية</th>
+                  <th>المورد</th>
+                  <th>المرحلة الحالية</th>
+                  <th>الإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="workflowTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="reports" class="view">
+        <section id="reportsPanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>تقرير الإدارة</h2>
+              <span>مؤشرات كفاءة المخازن وتقليل النفقات ومنع توقف الإنتاج</span>
+            </div>
+            <button class="print-panel-button" data-print-target="reportsPanel">طباعة</button>
+          </div>
+          <div id="reportOutput" class="report-layout"></div>
+          <section class="report-card">
+            <h4>سجل المخرجات التشغيلية</h4>
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead><tr><th>الوقت</th><th>الحدث</th><th>الحالة</th></tr></thead>
+                <tbody id="outputLogTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="drawingModal" class="drawing-modal" aria-hidden="true">
+      <div class="drawing-modal-card">
+        <div class="drawing-modal-head">
+          <div class="drawing-modal-title-group">
+            <span class="drawing-modal-badge" id="drawingModalCategoryBadge">المضخات</span>
+            <div>
+              <h3 id="drawingModalTitle">الرسم الفني التوضيحي</h3>
+              <p id="drawingModalMeta"></p>
+            </div>
+          </div>
+          <div class="drawing-modal-quickselect">
+            <label for="drawingPartSelect">الانتقال لقطعة:</label>
+            <select id="drawingPartSelect"></select>
+          </div>
+          <div class="drawing-modal-actions">
+            <button id="prevDrawingBtn" class="icon-button" type="button" title="القطعة السابقة">❮</button>
+            <button id="nextDrawingBtn" class="icon-button" type="button" title="القطعة التالية">❯</button>
+            <button id="downloadStepBtn" class="secondary-button" type="button" title="تنزيل ملف CAD قياسي ISO-10303-21">تحميل STEP</button>
+            <button id="printDrawingBtn" class="secondary-button" type="button">طباعة الرسم</button>
+            <button id="exportDrawingPngBtn" class="secondary-button" type="button">تصدير PNG</button>
+            <button id="closeDrawingBtn" class="close-modal-btn" type="button" title="إغلاق">✕</button>
+          </div>
+        </div>
+
+        <div class="drawing-modal-body">
+          <!-- Canvas and Interactive Hotspots / 3D CAD -->
+          <div class="drawing-canvas-pane">
+            <div class="canvas-toolbar">
+              <div class="viewer-mode-switch">
+                <button id="mode2dBtn" class="mode-btn active" type="button">📐 مخطط 2D تفاعلي</button>
+                <button id="mode3dBtn" class="mode-btn" type="button">🧊 معاينة 3D CAD</button>
+              </div>
+              <div id="zoomTools2d" class="zoom-tools">
+                <button id="zoomInBtn" class="mini-button" type="button" title="تكبير">+</button>
+                <button id="zoomOutBtn" class="mini-button" type="button" title="تصغير">-</button>
+                <button id="zoomResetBtn" class="mini-button" type="button" title="إعادة ضبط">100%</button>
+              </div>
+              <div id="cad3dTools" class="cad3d-tools" style="display:none;">
+                <label class="explode-slider-label">تفكيك
+                  <input id="cadExplodeRange" type="range" min="0" max="100" value="0" />
+                </label>
+                <button id="cadWireframeBtn" class="mini-button" type="button">إطار سلكي</button>
+                <button id="cadSimBtn" class="mini-button active" type="button">حركة</button>
+                <button id="cadResetBtn" class="mini-button" type="button">إعادة ضبط</button>
+              </div>
+            </div>
+            <div id="drawingModalCanvas" class="drawing-modal-canvas"></div>
+            <div id="cad3dModalViewport" class="drawing-modal-canvas cad3d-viewport" style="display:none;"></div>
+            <!-- Hotspots Legend Container -->
+            <div id="drawingHotspotsList" class="drawing-hotspots-list"></div>
+          </div>
+
+          <!-- Technical Specs and Tabs -->
+          <div class="drawing-info-pane">
+            <div class="modal-tab-nav">
+              <button class="modal-tab-btn active" data-tab="specs" type="button">المواصفات والمعايير</button>
+              <button class="modal-tab-btn" data-tab="bom" type="button">التفكيك و BOM</button>
+              <button class="modal-tab-btn" data-tab="inventory" type="button">المخزون وABC-VED</button>
+              <button class="modal-tab-btn" data-tab="maintenance" type="button">الصيانة والأداء</button>
+            </div>
+            <div id="modalTabSpecs" class="modal-tab-content active"></div>
+            <div id="modalTabBom" class="modal-tab-content"></div>
+            <div id="modalTabInventory" class="modal-tab-content"></div>
+            <div id="modalTabMaintenance" class="modal-tab-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <script src="drawings.js"></script>
+    <script src="cad3d.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
