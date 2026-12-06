@@ -1,4 +1,10 @@
-# SAIFIDRIDI STOCK DZ
+# SAIFIDRIDI STOCK DZ (SmartStock DZ)
+
+## الروابط المباشرة العامة (GitHub Pages)
+
+- **المنصة التطبيقية الحية (MVP):** https://saifiwalidest-tech.github.io/smartstock-dz/
+- **عرض مناقشة مذكرة الماستر (Prezi):** https://saifiwalidest-tech.github.io/smartstock-dz/defense.html
+- **العرض الاستثماري (Pitch Deck 1275):** https://saifiwalidest-tech.github.io/smartstock-dz/pitch-deck.html
 
 ## منصة ذكية لإدارة المخزون والمشتريات للشركات الإنتاجية والخدماتية
 
