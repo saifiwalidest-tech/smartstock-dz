@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pitch Deck (Label Projet Innovant) | SmartStock DZ</title>
+    <link rel="icon" type="image/svg+xml" href="smartstock_dz_logo.svg" />
+    <style>
+      :root {
+        --bg-deep: #061217;
+        --card-bg: rgba(11, 27, 34, 0.94);
+        --card-border: rgba(56, 189, 248, 0.3);
+        --emerald: #10b981;
+        --emerald-soft: #34d399;
+        --blue: #0284c7;
+        --sky: #38bdf8;
+        --orange: #ea580c;
+        --orange-soft: #fb923c;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 25% 20%, #0b2936 0%, #061217 65%, #03090c 100%);
+        color: var(--ink);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        user-select: none;
+      }
+
+      .viewport { position: fixed; inset: 0; overflow: hidden; cursor: grab; }
+      .viewport:active { cursor: grabbing; }
+
+      .world {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6400px;
+        height: 4000px;
+        transform-origin: 0 0;
+        transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .world.no-transition { transition: none !important; }
+
+      .world-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+        background-size: 96px 96px;
+        pointer-events: none;
+      }
+
+      .world-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.2;
+        pointer-events: none;
+      }
+
+      .flight-paths {
+        position: absolute;
+        inset: 0;
+        width: 6400px;
+        height: 4000px;
+        pointer-events: none;
+      }
+
+      .station {
+        position: absolute;
+        width: 1060px;
+        min-height: 600px;
+        background: var(--card-bg);
+        border: 1.5px solid var(--card-border);
+        border-radius: 24px;
+        padding: 30px 34px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        cursor: pointer;
+      }
+
+      .station.active {
+        border-color: var(--sky);
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 36px 96px rgba(0, 0, 0, 0.72);
+        cursor: default;
+      }
+
+      .pitch-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(2, 132, 199, 0.16);
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        color: var(--sky);
+        font-size: 13px;
+        font-weight: 800;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .pitch-badge .num {
+        background: var(--orange);
+        color: #ffffff;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .station h1, .station h2 { margin: 0 0 8px; font-weight: 800; line-height: 1.35; }
+      .station h2 { font-size: 27px; color: #ffffff; }
+      .subtitle { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; line-height: 1.55; }
+
+      .hero-cover {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 24px;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(2, 132, 199, 0.16));
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+
+      .hero-cover h1 { font-size: 30px; color: #ffffff; margin: 0 0 8px; }
+      .hero-cover .tagline {
+        display: inline-block;
+        background: rgba(234, 88, 12, 0.22);
+        border: 1px solid rgba(251, 146, 60, 0.45);
+        color: #fdba74;
+        font-weight: 800;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+      .panel {
+        background: rgba(15, 23, 42, 0.62);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 15px 17px;
+      }
+      .panel.emerald { border-color: rgba(16, 185, 129, 0.44); background: linear-gradient(145deg, rgba(16, 185, 129, 0.13), rgba(15, 23, 42, 0.72)); }
+      .panel.blue { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(145deg, rgba(2, 132, 199, 0.14), rgba(15, 23, 42, 0.72)); }
+      .panel.orange { border-color: rgba(251, 146, 60, 0.45); background: linear-gradient(145deg, rgba(234, 88, 12, 0.12), rgba(15, 23, 42, 0.72)); }
+
+      .panel h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--sky); }
+      .panel.emerald h3 { color: var(--emerald-soft); }
+      .panel.orange h3 { color: var(--orange-soft); }
+      .panel p, .panel li { margin: 0; font-size: 13.5px; color: #e2e8f0; line-height: 1.64; }
+      .clean-list { margin: 0; padding-right: 18px; display: grid; gap: 6px; }
+
+      .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+      .kpi-pill {
+        background: rgba(15, 23, 42, 0.76);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: center;
+      }
+      .kpi-pill strong { display: block; font-size: 22px; color: var(--emerald-soft); }
+      .kpi-pill span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+      table.mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      table.mini-table th, table.mini-table td { padding: 7px 9px; text-align: right; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+      table.mini-table th { color: var(--sky); font-weight: 700; background: rgba(2, 132, 199, 0.1); }
+
+      .price-card {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 16px;
+        padding: 15px;
+        text-align: center;
+      }
+      .price-card.featured {
+        border-color: var(--emerald-soft);
+        background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.8));
+      }
+      .price-card strong { display: block; font-size: 20px; color: var(--emerald-soft); margin: 6px 0; }
+      .price-card small { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+      /* HUD Controls */
+      .hud-top {
+        position: fixed;
+        top: 14px;
+        right: 18px;
+        left: 18px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        pointer-events: none;
+      }
+      .hud-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        pointer-events: auto;
+        background: rgba(6, 18, 23, 0.88);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 14px;
+        padding: 7px 12px;
+        backdrop-filter: blur(10px);
+      }
+      .hud-btn {
+        border: 1px solid rgba(148, 163, 184, 0.26);
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        border-radius: 9px;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: all 0.16s ease;
+      }
+      .hud-btn:hover { border-color: var(--sky); color: #ffffff; background: rgba(2, 132, 199, 0.22); }
+      .hud-btn.primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); font-weight: 800; }
+      .hud-btn.primary:hover { background: var(--emerald-soft); }
+      .hud-btn.danger { background: #dc2626; border-color: #ef4444; color: #ffffff; }
+      .hud-btn.active { background: rgba(56, 189, 248, 0.24); border-color: var(--sky); color: #ffffff; }
+
+      .hud-bottom {
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(6, 18, 23, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 16px;
+        padding: 8px 14px;
+        backdrop-filter: blur(10px);
+        max-width: 96vw;
+      }
+      .step-dots { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+      .step-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--muted);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .step-dot.active { background: var(--sky); color: #082f49; border-color: #7dd3fc; transform: scale(1.1); }
+      .slide-counter { font-size: 12px; color: #cbd5e1; font-weight: 700; white-space: nowrap; padding: 0 5px; }
+
+      .autoplay-bar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--sky), var(--emerald), var(--orange));
+        width: 0%;
+        z-index: 70;
+      }
+
+      body.clean-record .hud-top,
+      body.clean-record .hud-bottom { opacity: 0.14; }
+      body.clean-record .hud-top:hover,
+      body.clean-record .hud-bottom:hover { opacity: 1; }
+
+      .toast {
+        position: fixed;
+        top: 72px;
+        left: 20px;
+        z-index: 120;
+        background: #0c4a6e;
+        border: 1px solid var(--sky);
+        color: #f0f9ff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        display: none;
+      }
+      .toast.visible { display: block; }
+
+      @media print {
+        @page { size: A4 landscape; margin: 8mm; }
+        html, body {
+          overflow: visible !important;
+          height: auto !important;
+          background: #061217 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .hud-top, .hud-bottom, .autoplay-bar, .flight-paths, .world-grid, .world-glow { display: none !important; }
+        .viewport, .world { position: static !important; width: auto !important; height: auto !important; transform: none !important; }
+        .station {
+          position: static !important;
+          transform: none !important;
+          width: 100% !important;
+          min-height: 0 !important;
+          margin: 0 0 18px !important;
+          page-break-after: always;
+          break-after: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="autoplayBar" class="autoplay-bar"></div>
+
+    <header class="hud-top">
+      <div class="hud-group">
+        <button id="overviewBtn" class="hud-btn" type="button" title="نظرة شاملة (O)">🗺️ نظرة شاملة</button>
+        <button id="autoplayBtn" class="hud-btn primary" type="button" title="تشغيل تلقائي كفيديو (P)">▶ تشغيل كفيديو</button>
+        <select id="speedSelect" class="hud-btn">
+          <option value="7000">7 ثوانٍ / شريحة</option>
+          <option value="10000" selected>10 ثوانٍ / شريحة</option>
+          <option value="15000">15 ثانية / شريحة</option>
+        </select>
+        <button id="recordVideoBtn" class="hud-btn" type="button">🎬 تصدير فيديو (WebM)</button>
+      </div>
+      <div class="hud-group">
+        <a class="hud-btn" href="defense.html">🎓 عرض المذكرة</a>
+        <a class="hud-btn" href="index.html">🚀 تجربة MVP</a>
+        <button id="downloadHtmlBtn" class="hud-btn" type="button">💾 حفظ HTML</button>
+        <button id="printBtn" class="hud-btn" type="button">🖨️ طباعة / PDF</button>
+        <button id="fullscreenBtn" class="hud-btn" type="button" title="ملء الشاشة (F)">⛶</button>
+      </div>
+    </header>
+
+    <div id="viewport" class="viewport">
+      <div id="world" class="world">
+        <div class="world-grid"></div>
+        <div class="world-glow" style="width:980px;height:980px;background:#0284c7;top:160px;left:2650px;"></div>
+        <div class="world-glow" style="width:980px;height:980px;background:#10b981;top:1450px;left:500px;"></div>
+        <div class="world-glow" style="width:980px;height:980px;background:#ea580c;top:2400px;left:4200px;"></div>
+
+        <svg id="flightPaths" class="flight-paths" viewBox="0 0 6400 4000"></svg>
+
+        <!-- 01: Brand & Contact Identity -->
+        <section class="station" data-step="0" data-x="3200" data-y="430" data-scale="1" data-rot="0" style="left:2670px; top:130px;">
+          <div class="pitch-badge"><span class="num">01</span> تقديم عام · ملف الترشح لعلامة مشروع مبتكر (القرار 1275)</div>
+          <div class="hero-cover">
+            <img src="smartstock_dz_logo.svg" alt="SmartStock DZ Logo" width="136" height="136" style="border-radius:20px;" />
+            <div>
+              <span class="tagline">«قرار مخزون ذكي قبل وقوع الخطر»</span>
+              <h1>SmartStock DZ | سمارت ستوك ديزاد</h1>
+              <p style="margin:0; color:#cbd5e1; font-size:15px;">منصة SaaS ذكية لتسيير المخزون، قطع الغيار، وتحليل ABC-VED للمؤسسات الصناعية والخدماتية الجزائرية</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel emerald">
+              <h3>🏛️ الإطار الرسمي</h3>
+              <p>الجمهورية الجزائرية الديمقراطية الشعبية — وزارة اقتصاد المعرفة والمؤسسات الناشئة والمصغرة · <strong>Label Projet Innovant</strong> / القرار <strong>1275</strong>.</p>
+            </div>
+            <div class="panel blue">
+              <h3>🎨 الهوية البصرية</h3>
+              <p>مكعب مخزني مدمج بشبكة تحليلية ونقطة تنبيه: <strong>الأخضر</strong> (الكفاءة وتقليل الهدر)، <strong>الأزرق</strong> (الثقة والرقمنة)، <strong>البرتقالي</strong> (الاستباق والقرار).</p>
+            </div>
+            <div class="panel orange">
+              <h3>📞 معلومات الاتصال</h3>
+              <p><strong>المقر:</strong> حاضنة جامعية (بسكرة / الجزائر)<br/><strong>حامل المشروع:</strong> سيف الدريدي<br/><strong>النسخة الحية:</strong> saifidridi-stock-dz.netlify.app</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02: Executive Summary -->
+        <section class="station" data-step="1" data-x="4750" data-y="520" data-scale="0.95" data-rot="-3" style="left:4220px; top:220px; transform:rotate(-3deg);">
+          <div class="pitch-badge"><span class="num">02</span> ملخص المشروع | Résumé du Projet</div>
+          <h2>تحويل المخزون الصناعي من عبء مجمّد إلى قرار استباقي ذكي</h2>
+          <p class="subtitle">منصة ويب متعددة الشركات (Multi-Tenant SaaS) جاهزة للعمل الفوري</p>
+
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="panel orange">
+              <h3>1️⃣ الإشكالية</h3>
+              <p>تراكم المخزون الراكد، نفاد مفاجئ لقطع الغيار الحيوية (Vital)، تشتت البيانات في Excel، وغياب ربط الصيانة بفترة التوريد الدولي.</p>
+            </div>
+            <div class="panel emerald">
+              <h3>2️⃣ الحل المبتكر</h3>
+              <p>تصنيف آلي <strong>ABC-VED</strong> + نقطة إعادة الطلب بالذكاء الاصطناعي + دورة حياة المصنع + معاينة <strong>2D/3D CAD</strong> و<strong>BOM</strong> + موافقات.</p>
+            </div>
+            <div class="panel blue">
+              <h3>3️⃣ الأثر المستهدف</h3>
+              <p>10 مؤسسات سنة 1 ← 35 سنة 2 ← <strong>85 مؤسسة</strong> سنة 3 برقم أعمال <strong>45.52M دج</strong>، وصولاً إلى <strong>250 مؤسسة</strong> في 5 سنوات.</p>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-pill"><strong>18 عميلاً</strong><span>عتبة المردودية (Pro)</span></div>
+            <div class="kpi-pill"><strong>45.52M دج</strong><span>رقم أعمال السنة 3</span></div>
+            <div class="kpi-pill"><strong>38.9%</strong><span>هامش الاستغلال سنة 3</span></div>
+            <div class="kpi-pill"><strong>&lt; 3 سنوات</strong><span>استرجاع الاستثمار</span></div>
+          </div>
+        </section>
+
+        <!-- 03: Team -->
+        <section class="station" data-step="2" data-x="5550" data-y="1380" data-scale="0.95" data-rot="2" style="left:5020px; top:1080px; transform:rotate(2deg);">
+          <div class="pitch-badge"><span class="num">03</span> فريق العمل | Team & Competencies</div>
+          <h2>فريق مرن منخفض التكلفة الثابتة للسنة الأولى</h2>
+          <p class="subtitle">تكامل بين القيادة الريادية، الهندسة البرمجية، الخبرة اللوجستية، والتسويق B2B</p>
+
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="panel emerald">
+              <h3>👤 المدير العام / حامل المشروع</h3>
+              <p><strong>مؤسس:</strong> الاستراتيجية، ملف 1275 والحاضنة الجامعية، الشراكات الصناعية، ومتابعة المؤشرات.</p>
+            </div>
+            <div class="panel blue">
+              <h3>💻 المسؤول التقني (CTO)</h3>
+              <p><strong>مؤسس / شريك تقني:</strong> تطوير منصة SaaS، عزل قواعد البيانات، أمن المعلومات، وتكامل نماذج التنبؤ بالذكاء الاصطناعي.</p>
+            </div>
+            <div class="panel orange">
+              <h3>📣 مسؤول التسويق والمبيعات B2B</h3>
+              <p><strong>مؤسس / جزئي:</strong> الزيارات الميدانية، عروض Demo، CRM، وحملات LinkedIn وFacebook المهنية.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>⚙️ مستشار لوجستيك وصيانة (خارجي)</h3>
+              <p>ضبط قواعد تصنيف <strong>ABC-VED</strong>، معايير دورة حياة القطع، وملاءمة المنصة للواقع الصناعي الجزائري.</p>
+            </div>
+            <div class="panel">
+              <h3>⚖️ محاسب ومستشار قانوني (خدمة خارجية)</h3>
+              <p>تأسيس الشركة، الجباية، عقود اشتراك <strong>B2B</strong>، الفوترة، وحماية المعطيات وفق القانون الجزائري.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: The Problem -->
+        <section class="station" data-step="3" data-x="4550" data-y="2050" data-scale="0.95" data-rot="-2" style="left:4020px; top:1750px; transform:rotate(-2deg);">
+          <div class="pitch-badge"><span class="num">04</span> الإشكالية المستهدفة | Problem Diagnosis</div>
+          <h2>لماذا تفشل أدوات التسيير التقليدية داخل المخازن الجزائرية؟</h2>
+          <p class="subtitle">«ليست كل مواد المخزون متساوية» — الخلط بين القيمة المالية والحيوية التشغيلية يكلف الملايين</p>
+
+          <div class="grid-2">
+            <div class="panel orange">
+              <h3>⛔ أموال مجمدة ومخزون راكد</h3>
+              <p>تكديس أصناف منخفضة الأهمية (C-D) دون حدود قصوى، بينما تبقى المؤسسة عاجزة عن قياس القيمة الحقيقية للمخزون الراكد.</p>
+            </div>
+            <div class="panel orange">
+              <h3>⚠️ توقف مفاجئ للآلات والإنتاج</h3>
+              <p>غياب قطعة صغيرة رخيصة لكنها <strong>Vital (C-V)</strong> يوقف خط إنتاج كاملاً، وتفوق تكلفة التوقف ثمن القطعة أضعافاً مضاعفة.</p>
+            </div>
+            <div class="panel">
+              <h3>📄 فوضى Excel والسجلات المنفصلة</h3>
+              <p>تشتت البيانات بين ملفات Excel وسندات ورقية دون تنبيهات مبكرة، مع غياب الربط بين مصلحة الصيانة والتموين والمالية.</p>
+            </div>
+            <div class="panel">
+              <h3>🚢 طول آجال التوريد الدولي</h3>
+              <p>تأخر الاستيراد والجمارك وتقلبات الصرف تفرض إطلاق طلب الشراء قبل نهاية عمر القطعة لا بعد نفاد مخزون الأمان.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05: The Solution -->
+        <section class="station" data-step="4" data-x="3350" data-y="1350" data-scale="0.95" data-rot="2" style="left:2820px; top:1050px; transform:rotate(2deg);">
+          <div class="pitch-badge"><span class="num">05</span> الحل المقترح | Innovative Solution</div>
+          <h2>4 محركات ذكية داخل مساحة سحابية مستقلة لكل شركة</h2>
+          <p class="subtitle">تبدأ كل مؤسسة بقالب قطاعي جاهز (صناعة، خدمات، صحة، فندقة، توزيع) ثم تستورد ملفاتها</p>
+
+          <div class="grid-4">
+            <div class="panel emerald">
+              <h3>🎛️ ABC-VED الذكي</h3>
+              <p>تصنيف آلي مزدوج إلى <strong>9 خلايا خطر</strong> بألوان واضحة، مع استيراد مباشر لملفات <strong>Excel CSV</strong> وتفادي التكرار.</p>
+            </div>
+            <div class="panel blue">
+              <h3>⏱️ نقطة الطلب والحياة</h3>
+              <p>خوارزمية تنبؤ <strong>ROP</strong> بمعامل خطر النقل + وحدة <strong>دورة حياة المصنع</strong> التي تفتح نافذة الشراء قبل فوات الأوان.</p>
+            </div>
+            <div class="panel orange">
+              <h3>🧊 2D/3D CAD & BOM</h3>
+              <p>مخططات هندسية بنقاط فحص، <strong>معاينة 3D تفاعلية مع التفكيك</strong>، تصدير ملفات <strong>STEP</strong>، وحساب جاهزية التجميع <strong>BOM</strong>.</p>
+            </div>
+            <div class="panel">
+              <h3>✅ الجرد والموافقات</h3>
+              <p>جرد شهري بمدة التغطية، مسار موافقات إلكتروني (<strong>طلب ← فحص ← اعتماد ← استلام</strong>)، وتقارير إدارية للطباعة.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06: Live MVP -->
+        <section class="station" data-step="5" data-x="1950" data-y="650" data-scale="0.95" data-rot="-3" style="left:1420px; top:350px; transform:rotate(-3deg);">
+          <div class="pitch-badge"><span class="num">06</span> النموذج الأولي | Operational MVP</div>
+          <h2>منتج فعلي يعمل الآن — وليس مجرد عرض نظري</h2>
+          <p class="subtitle">تطبيق ويب متكامل جاهز للاختبار الفوري أمام لجنة المناقشة والحاضنة والمستثمرين</p>
+
+          <div class="kpi-row">
+            <div class="kpi-pill"><strong>+44 قطعة</strong><span>قالب صناعي + خدماتي</span></div>
+            <div class="kpi-pill"><strong>7 أدوار</strong><span>صلاحيات RBAC كاملة</span></div>
+            <div class="kpi-pill"><strong>2D + 3D</strong><span>CAD + STEP + BOM</span></div>
+            <div class="kpi-pill"><strong>100% Pass</strong><span>اختبارات آلية ناجحة</span></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel emerald">
+              <h3>🌐 بيئة التشغيل المباشرة</h3>
+              <ul class="clean-list">
+                <li><strong>على السحابة (Netlify):</strong> <code>saifidridi-stock-dz.netlify.app</code></li>
+                <li><strong>مستودع الكود (GitHub):</strong> <code>saifiwalidest-tech/smartstock-dz</code></li>
+                <li><strong>التشغيل المحلي:</strong> <code>node server/server.js</code> + <code>python ai/reorder_predictor.py</code></li>
+              </ul>
+            </div>
+            <div class="panel blue">
+              <h3>🔐 جاهزية Multi-Tenant SaaS</h3>
+              <ul class="clean-list">
+                <li>إنشاء حساب مدير وتوليد <strong>كود شركة فريد</strong> (<code>SDZ-XXXX</code>).</li>
+                <li>عزل كامل للبيانات والمستخدمين بين الشركات.</li>
+                <li>دخول تجريبي بنقرة واحدة لعرض <strong>سوناطراك بسكرة</strong> فوراً.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07: Intellectual Property -->
+        <section class="station" data-step="6" data-x="820" data-y="1350" data-scale="0.95" data-rot="2" style="left:290px; top:1050px; transform:rotate(2deg);">
+          <div class="pitch-badge"><span class="num">07</span> الملكية الفكرية | Intellectual Property</div>
+          <h2>حماية الأصول البرمجية والعلامة التجارية والنماذج المعرفية</h2>
+          <p class="subtitle">خطوات التوثيق القانوني لدى الديوان الوطني لحقوق المؤلف (ONDA) والمعهد الوطني للملكية الصناعية (INAPI)</p>
+
+          <div class="grid-3">
+            <div class="panel emerald">
+              <h3>©️ حقوق المؤلف (ONDA)</h3>
+              <p>حماية الكود المصدري الكامل للمنصة (الواجهة، الخادم، محرك <code>cad3d.js</code>، وخوارزميات <strong>ABC-VED</strong> و<strong>ROP</strong> وحساب جاهزية <strong>BOM</strong>).</p>
+            </div>
+            <div class="panel blue">
+              <h3>®️ العلامة والتصميم (INAPI)</h3>
+              <p>تسجيل الاسم التجاري <strong>SmartStock DZ | سمارت ستوك ديزاد</strong>، الشعار المتجهي <code>smartstock_dz_logo.svg</code>، وتصميم الواجهة العربية RTL.</p>
+            </div>
+            <div class="panel orange">
+              <h3>🗄️ قواعد المعرفة الصناعية</h3>
+              <p>قاعدة قواعد دورة حياة القطع حسب المصنع، مفكك الترميز الهندسي، ومكتبة المخططات الفنية ونقاط الفحص الوقائي.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08: Value Proposition -->
+        <section class="station" data-step="7" data-x="950" data-y="2450" data-scale="0.95" data-rot="-2" style="left:420px; top:2150px; transform:rotate(-2deg);">
+          <div class="pitch-badge"><span class="num">08</span> القيمة المضافة | Value Proposition</div>
+          <h2>ماذا تربح المؤسسة المشتركة منذ الشهر الأول؟</h2>
+          <p class="subtitle">عائد ملموس على الاستثمار (ROI) عبر حماية الإنتاج وتحرير السيولة المجمدة</p>
+
+          <div class="grid-2">
+            <div class="panel emerald">
+              <h3>📉 تحرير السيولة وتقليص الراكد</h3>
+              <p>كشف الأصناف بطيئة الحركة (<strong>C-D</strong>) وضبط سقوف تخزينها لتوجيه الميزانية نحو القطع الحرجة.</p>
+            </div>
+            <div class="panel blue">
+              <h3>🛡️ منع التوقفات المكلفة للإنتاج</h3>
+              <p>مراقبة يومية آلية لفئة <strong>A-V / B-V</strong> وتنبيه مبكر قبل بلوغ نقطة الطلب أو نهاية العمر التشغيلي.</p>
+            </div>
+            <div class="panel orange">
+              <h3>⚡ سرعة التنفيذ وتصفير الأخطاء</h3>
+              <p>استيراد ملف Excel وتصنيفه خلال ثوانٍ، مع ربط الصيانة والتموين والموافقات في مسار رقمي موحد.</p>
+            </div>
+            <div class="panel">
+              <h3>📑 حوكمة وتقارير جاهزة للإدارة</h3>
+              <p>تقارير <strong>PDF</strong> فورية للاجتماعات الإدارية وتوافق مع مبادئ القياس والإفصاح في <strong>القانون 07-11</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09: Competitive Analysis -->
+        <section class="station" data-step="8" data-x="2300" data-y="3250" data-scale="0.95" data-rot="2" style="left:1770px; top:2950px; transform:rotate(2deg);">
+          <div class="pitch-badge"><span class="num">09</span> التحليل التنافسي | Competition & Porter</div>
+          <h2>لماذا SmartStock DZ وليس Excel أو ERP الثقيل؟</h2>
+          <p class="subtitle">ميزة تنافسية قائمة على التخصص الدقيق في ذكاء المخزون الصناعي بتكلفة SaaS مناسبة</p>
+
+          <table class="mini-table" style="background:rgba(15,23,42,0.62); border-radius:14px; overflow:hidden; margin-bottom:12px;">
+            <thead>
+              <tr><th>المعيار</th><th>Excel</th><th>ERP عام</th><th>برامج المحاسبة</th><th>SmartStock DZ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>تصنيف ABC-VED ودورة الحياة</td><td>يدوي/معقد</td><td>مكلف جداً</td><td>غير متوفر</td><td><strong>مدمج وآلي ✓</strong></td></tr>
+              <tr><td>تكلفة التبني وسرعة التشغيل</td><td>مجاني لكن هش</td><td>باهظ وطويل</td><td>متوسطة</td><td><strong>اشتراك مرن وتشغيل فوري ✓</strong></td></tr>
+              <tr><td>معاينة 3D CAD وBOM والـ Step</td><td>غير متوفر</td><td>محدود/إضافي</td><td>غير متوفر</td><td><strong>مدمج أصلياً ✓</strong></td></tr>
+              <tr><td>تنبؤ نقطة الطلب ومخاطر النقل</td><td>غير متوفر</td><td>معقد</td><td>غير متوفر</td><td><strong>مدمج + AI ✓</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13.5px; color:#6ee7b7; margin:0;">
+            💡 <strong>خلاصة قوى بورتر:</strong> قوة البدائل مرتفعة (Excel)، لكن التخصص في قرار الشراء الاستباقي يمنحنا تموضعاً فريداً لا تنافسه برامج الفوترة العامة.
+          </p>
+        </section>
+
+        <!-- 10: Target Market -->
+        <section class="station" data-step="9" data-x="3650" data-y="3350" data-scale="0.95" data-rot="-2" style="left:3120px; top:3050px; transform:rotate(-2deg);">
+          <div class="pitch-badge"><span class="num">10</span> السوق المستهدف | Market & PESTEL</div>
+          <h2>سوق B2B جزائري متعطش للرقمنة ومنخفض التغطية المتخصصة</h2>
+          <p class="subtitle">التركيز التدريجي على الشرائح ذات التكلفة الأعلى عند توقف النشاط</p>
+
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="panel emerald">
+              <h3>TAM (السوق الكلي)</h3>
+              <p>كافة المؤسسات الجزائرية ذات المخزون المنظم وشبه المنظم (صناعة، خدمات، صحة، توزيع، ضيافة).</p>
+            </div>
+            <div class="panel blue">
+              <h3>SAM (المتاح خدمياً)</h3>
+              <p>المؤسسات الصغيرة والمتوسطة القابلة لحلول <strong>SaaS</strong> (بدعم <strong>37.8M</strong> مستخدم إنترنت — نفاذ <strong>79.5%</strong>، DataReportal 2026).</p>
+            </div>
+            <div class="panel orange">
+              <h3>SOM (هدف 3 سنوات)</h3>
+              <p><strong>85 مؤسسة مشتركة</strong> مدفوعة عبر البيع المباشر و3 تجارب <strong>Pilot</strong> وشراكات الحاضنات ومكاتب الاستشارة.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>🎯 أولوية الشرائح المستهدفة</h3>
+            <p><strong>1. أولوية عالية جداً:</strong> المصانع، الطاقة، وورشات الصيانة · <strong>2. أولوية عالية:</strong> مقاولات الكهرباء والميكانيك · <strong>3. متوسطة/عالية:</strong> المخابر والمصحات، الفنادق، ومؤسسات التوزيع.</p>
+          </div>
+        </section>
+
+        <!-- 11: Business Model & Financial Plan -->
+        <section class="station" data-step="10" data-x="5100" data-y="3150" data-scale="0.95" data-rot="2" style="left:4570px; top:2850px; transform:rotate(2deg);">
+          <div class="pitch-badge"><span class="num">11</span> النموذج الاقتصادي والمالي | Business Model</div>
+          <h2>تسعير B2B متدرج، تمويل انطلاق 5.5M دج، ونمو ربحي بالسنة 2</h2>
+          <p class="subtitle">اشتراك شهري متكرر (MRR) + رسوم إعداد وتكوين + تقارير تحليلية متقدمة</p>
+
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="price-card">
+              <div style="font-weight:800;">Starter</div>
+              <strong>18,000 دج/شهر</strong>
+              <small>3 مستخدمين · 500 صنف · ABC-VED أساسي</small>
+            </div>
+            <div class="price-card featured">
+              <div style="font-weight:800; color:#6ee7b7;">Professional ★</div>
+              <strong>38,000 دج/شهر</strong>
+              <small>10 مستخدمين · 5000 صنف · دورة حياة وجرد شهري</small>
+            </div>
+            <div class="price-card">
+              <div style="font-weight:800;">Enterprise</div>
+              <strong>85,000 دج/شهر</strong>
+              <small>مخازن متعددة · صلاحيات وموافقات · تكاملات</small>
+            </div>
+            <div class="price-card">
+              <div style="font-weight:800;">Setup & Training</div>
+              <strong>80–180 ألف دج</strong>
+              <small>مرة واحدة: تنظيف بيانات، CSV، تكوين، أول تقرير</small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>📊 توقعات الأداء المالي (دج)</h3>
+              <table class="mini-table">
+                <thead><tr><th>البيان</th><th>السنة 1</th><th>السنة 2</th><th>السنة 3</th></tr></thead>
+                <tbody>
+                  <tr><td>رقم الأعمال</td><td>4,860,000</td><td>19,680,000</td><td><strong>45,520,000</strong></td></tr>
+                  <tr><td>نتيجة الاستغلال</td><td>-3,140,000</td><td>+4,280,000</td><td><strong>+17,720,000</strong></td></tr>
+                  <tr><td>هامش الاستغلال</td><td>سلبي (إطلاق)</td><td>21.7%</td><td><strong>38.9%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel emerald">
+              <h3>🏦 هيكلة التمويل وعتبة التعادل</h3>
+              <p><strong>رأس مال الانطلاق (5.5M دج):</strong> مساهمة المؤسسين (1.5M) + دعم حاضنة/ASF (3M) + قرض شرفي (1M).<br/>
+              <strong>عتبة المردودية:</strong> 650,000 ÷ 38,000 ≈ <strong>18 عميل Pro</strong> (15–20 مع رسوم الإعداد) · استرجاع الاستثمار في <strong>&lt; 3 سنوات</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12: Roadmap -->
+        <section class="station" data-step="11" data-x="3650" data-y="2250" data-scale="0.95" data-rot="-1" style="left:3120px; top:1950px; transform:rotate(-1deg);">
+          <div class="pitch-badge"><span class="num">12</span> خارطة الطريق | Roadmap & Gantt</div>
+          <h2>خطة التنفيذ: من وسم مشروع مبتكر إلى الريادة المغاربية</h2>
+          <p class="subtitle">تدرج عملي محكوم بمؤشرات قياس SMART خلال 6 أشهر، سنة، 3 سنوات، و5 سنوات</p>
+
+          <div class="grid-4">
+            <div class="panel orange">
+              <h3>📍 6 أشهر</h3>
+              <ul class="clean-list">
+                <li>إيداع ونيل <strong>وسم مشروع مبتكر</strong>.</li>
+                <li>تطوير <strong>MVP</strong> والهوية التجارية.</li>
+                <li>تنفيذ <strong>3 تجارب Pilot</strong> مجانية/مخفضة بمخازن فعلية.</li>
+              </ul>
+            </div>
+            <div class="panel blue">
+              <h3>📍 السنة 1</h3>
+              <ul class="clean-list">
+                <li>النسخة الإنتاجية الأولى (<strong>PostgreSQL + API</strong>).</li>
+                <li>توقيع <strong>10 عقود مدفوعة</strong>.</li>
+                <li>بلوغ <strong>1,500 زائر</strong> و100 عميل محتمل B2B.</li>
+              </ul>
+            </div>
+            <div class="panel emerald">
+              <h3>📍 3 سنوات</h3>
+              <ul class="clean-list">
+                <li><strong>35 مؤسسة</strong> بالسنة 2 ثم <strong>85 مؤسسة</strong> بالسنة 3.</li>
+                <li>توسيع القطاعات: صحة، فنادق، توزيع.</li>
+                <li>نيل <strong>وسم مؤسسة ناشئة</strong> وتحقيق <strong>45.5M دج</strong>.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>📍 5 سنوات</h3>
+              <ul class="clean-list">
+                <li>بلوغ <strong>250 مؤسسة</strong> مشتركة بالجزائر.</li>
+                <li>تكاملات مع أنظمة <strong>ERP</strong>.</li>
+                <li>نسخة فرنسية/إنجليزية والتوسع في <strong>شمال إفريقيا</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13: Closing / Merci -->
+        <section class="station" data-step="12" data-x="2180" data-y="1880" data-scale="1.05" data-rot="0" style="left:1650px; top:1580px;">
+          <div class="pitch-badge"><span class="num">13</span> شكراً لاهتمامكم | MERCI</div>
+          <div style="text-align:center; padding: 24px 10px;">
+            <img src="smartstock_dz_logo.svg" alt="SmartStock DZ Logo" width="110" height="110" style="margin-bottom:14px;" />
+            <h1 style="font-size:36px; margin:0 0 10px; color:#ffffff;">SmartStock DZ | سمارت ستوك ديزاد</h1>
+            <p style="font-size:19px; color:#34d399; font-weight:800; margin:0 0 18px;">«قرار مخزون ذكي قبل وقوع الخطر»</p>
+            <div class="grid-3" style="max-width:860px; margin:0 auto 18px; text-align:right;">
+              <div class="panel emerald"><h3>🚀 تجربة المنصة</h3><p>https://saifidridi-stock-dz.netlify.app</p></div>
+              <div class="panel blue"><h3>🎓 عرض المذكرة</h3><p>متكامل مع <code>defense.html</code> والمقاربة 1275</p></div>
+              <div class="panel orange"><h3>🤝 جاهزون للشراكة</h3><p>مفتوحون لتجارب <strong>Pilot</strong> واستثمارات <strong>ASF</strong> والحاضنات</p></div>
+            </div>
+            <p style="color:#94a3b8; font-size:14px; margin:0;">نشكركم على حسن الإصغاء ونرحب بأسئلتكم وملاحظاتكم القيمة</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="hud-bottom" aria-label="التحكم في Pitch Deck">
+      <button id="prevBtn" class="hud-btn" type="button">❮ السابق</button>
+      <div id="stepDots" class="step-dots"></div>
+      <span id="slideCounter" class="slide-counter">1 / 13</span>
+      <button id="nextBtn" class="hud-btn primary" type="button">التالي ❯</button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const world = document.getElementById("world");
+        const viewport = document.getElementById("viewport");
+        const stations = Array.from(document.querySelectorAll(".station"));
+        const stepDotsEl = document.getElementById("stepDots");
+        const slideCounterEl = document.getElementById("slideCounter");
+        const autoplayBtn = document.getElementById("autoplayBtn");
+        const autoplayBar = document.getElementById("autoplayBar");
+        const speedSelect = document.getElementById("speedSelect");
+        const overviewBtn = document.getElementById("overviewBtn");
+        const recordBtn = document.getElementById("recordVideoBtn");
+
+        let currentIndex = 0;
+        let isOverview = false;
+        let autoplayTimer = null;
+        let progressInterval = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        stations.forEach((st, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-dot";
+          btn.textContent = String(idx + 1).padStart(2, "0");
+          btn.title = st.querySelector("h2, h1")?.textContent || `Slide ${idx + 1}`;
+          btn.addEventListener("click", () => { stopAutoplay(); goToStation(idx); });
+          stepDotsEl.appendChild(btn);
+        });
+
+        function drawFlightPaths() {
+          const svg = document.getElementById("flightPaths");
+          let html = `
+            <defs>
+              <linearGradient id="pitchPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+                <stop offset="50%" stop-color="#34d399" stop-opacity="0.68"/>
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.76"/>
+              </linearGradient>
+            </defs>
+          `;
+          for (let i = 0; i < stations.length - 1; i++) {
+            const a = { x: Number(stations[i].dataset.x), y: Number(stations[i].dataset.y) };
+            const b = { x: Number(stations[i + 1].dataset.x), y: Number(stations[i + 1].dataset.y) };
+            const mx = (a.x + b.x) / 2 + (i % 2 === 0 ? 140 : -140);
+            const my = (a.y + b.y) / 2 - 120;
+            html += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="url(#pitchPathGrad)" stroke-width="4" stroke-dasharray="14 10" />`;
+          }
+          svg.innerHTML = html;
+        }
+
+        function updateCameraToStation(index) {
+          const st = stations[index];
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const cx = Number(st.dataset.x);
+          const cy = Number(st.dataset.y);
+          const rot = Number(st.dataset.rot || 0);
+          const baseScale = Number(st.dataset.scale || 1);
+          const fitScale = Math.min((vw * 0.88) / 1060, (vh * 0.8) / 620) * baseScale;
+          const rad = (-rot * Math.PI) / 180;
+          const cos = Math.cos(rad);
+          const sin = Math.sin(rad);
+          const tx = vw / 2 - (cx * cos - cy * sin) * fitScale;
+          const ty = vh / 2 - (cx * sin + cy * cos) * fitScale;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${fitScale}) rotate(${-rot}deg)`;
+        }
+
+        function enterOverview() {
+          isOverview = true;
+          overviewBtn.classList.add("active");
+          stations.forEach((s) => s.classList.remove("active"));
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const scale = Math.min((vw * 0.92) / 5900, (vh * 0.86) / 3700);
+          const tx = (vw - 6400 * scale) / 2;
+          const ty = (vh - 4000 * scale) / 2;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(0deg)`;
+        }
+
+        function goToStation(index) {
+          currentIndex = Math.max(0, Math.min(stations.length - 1, index));
+          isOverview = false;
+          overviewBtn.classList.remove("active");
+          stations.forEach((st, i) => st.classList.toggle("active", i === currentIndex));
+          Array.from(stepDotsEl.children).forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+          slideCounterEl.textContent = `${currentIndex + 1} / ${stations.length}`;
+          updateCameraToStation(currentIndex);
+        }
+
+        function nextStation() {
+          if (isOverview) { goToStation(currentIndex); return; }
+          if (currentIndex < stations.length - 1) goToStation(currentIndex + 1);
+          else enterOverview();
+        }
+
+        function prevStation() {
+          if (isOverview) { goToStation(currentIndex); return; }
+          if (currentIndex > 0) goToStation(currentIndex - 1);
+          else enterOverview();
+        }
+
+        stations.forEach((st, idx) => {
+          st.addEventListener("click", (e) => {
+            if (isOverview || idx !== currentIndex) {
+              e.stopPropagation();
+              stopAutoplay();
+              goToStation(idx);
+            }
+          });
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => { stopAutoplay(); nextStation(); });
+        document.getElementById("prevBtn").addEventListener("click", () => { stopAutoplay(); prevStation(); });
+        overviewBtn.addEventListener("click", () => {
+          stopAutoplay();
+          isOverview ? goToStation(currentIndex) : enterOverview();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") {
+            e.preventDefault(); stopAutoplay(); nextStation();
+          } else if (e.key === "ArrowRight" || e.key === "PageUp") {
+            e.preventDefault(); stopAutoplay(); prevStation();
+          } else if (e.key === "Home") {
+            stopAutoplay(); goToStation(0);
+          } else if (e.key === "End") {
+            stopAutoplay(); goToStation(stations.length - 1);
+          } else if (e.key.toLowerCase() === "o") {
+            stopAutoplay(); isOverview ? goToStation(currentIndex) : enterOverview();
+          } else if (e.key.toLowerCase() === "p") {
+            toggleAutoplay();
+          } else if (e.key.toLowerCase() === "f") {
+            toggleFullscreen();
+          }
+        });
+
+        function startAutoplay(fromStart = false) {
+          stopAutoplay();
+          if (fromStart) goToStation(0);
+          autoplayBtn.classList.add("active");
+          autoplayBtn.textContent = "⏸ إيقاف التشغيل";
+          const duration = Number(speedSelect.value || 10000);
+          let elapsed = 0;
+          autoplayBar.style.width = "0%";
+          progressInterval = setInterval(() => {
+            elapsed += 100;
+            autoplayBar.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+          }, 100);
+          autoplayTimer = setInterval(() => {
+            elapsed = 0;
+            if (currentIndex < stations.length - 1) goToStation(currentIndex + 1);
+            else {
+              enterOverview();
+              stopAutoplay();
+              if (mediaRecorder && mediaRecorder.state === "recording") {
+                setTimeout(() => mediaRecorder.stop(), 1500);
+              }
+            }
+          }, duration);
+        }
+
+        function stopAutoplay() {
+          clearInterval(autoplayTimer);
+          clearInterval(progressInterval);
+          autoplayTimer = null;
+          progressInterval = null;
+          autoplayBar.style.width = "0%";
+          autoplayBtn.classList.remove("active");
+          autoplayBtn.textContent = "▶ تشغيل كفيديو";
+        }
+
+        function toggleAutoplay() {
+          if (autoplayTimer) stopAutoplay();
+          else startAutoplay(false);
+        }
+        autoplayBtn.addEventListener("click", toggleAutoplay);
+
+        recordBtn.addEventListener("click", async () => {
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop(); stopAutoplay(); return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+            showToast("المتصفح لا يدعم التسجيل المباشر؛ يمكنك استخدام التشغيل التلقائي أو حفظ HTML.");
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true });
+            recordedChunks = [];
+            const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+            mediaRecorder = new MediaRecorder(stream, { mimeType: mime });
+            mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
+            mediaRecorder.onstop = () => {
+              document.body.classList.remove("clean-record");
+              recordBtn.classList.remove("danger");
+              recordBtn.textContent = "🎬 تصدير فيديو (WebM)";
+              stream.getTracks().forEach((t) => t.stop());
+              const blob = new Blob(recordedChunks, { type: "video/webm" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "SmartStock-DZ-Pitch-Deck.webm";
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast("تم تصدير فيديو الـ Pitch Deck بصيغة WebM!");
+            };
+            document.body.classList.add("clean-record");
+            recordBtn.classList.add("danger");
+            recordBtn.textContent = "⏹ إيقاف وحفظ الفيديو";
+            mediaRecorder.start(250);
+            startAutoplay(true);
+            showToast("بدأ التسجيل التلقائي للعرض الاستثماري من الشريحة 01 إلى 13...");
+          } catch {
+            showToast("تم إلغاء تسجيل الفيديو.");
+          }
+        });
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+        document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+        document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+        document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+          const clone = document.documentElement.cloneNode(true);
+          const blob = new Blob(["<!doctype html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "SmartStock-DZ-Pitch-Deck.html";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("تم حفظ نسخة مستقلة من Pitch Deck!");
+        });
+
+        function showToast(msg) {
+          const toast = document.getElementById("toast");
+          toast.textContent = msg;
+          toast.classList.add("visible");
+          setTimeout(() => toast.classList.remove("visible"), 3400);
+        }
+
+        window.addEventListener("resize", () => {
+          if (isOverview) enterOverview();
+          else updateCameraToStation(currentIndex);
+        });
+
+        let dragState = null;
+        let overviewPan = { x: 0, y: 0 };
+        viewport.addEventListener("pointerdown", (e) => {
+          if (!isOverview || e.target.closest(".station")) return;
+          dragState = { startX: e.clientX - overviewPan.x, startY: e.clientY - overviewPan.y };
+          world.classList.add("no-transition");
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragState) return;
+          overviewPan.x = e.clientX - dragState.startX;
+          overviewPan.y = e.clientY - dragState.startY;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const scale = Math.min((vw * 0.92) / 5900, (vh * 0.86) / 3700);
+          const tx = (vw - 6400 * scale) / 2 + overviewPan.x;
+          const ty = (vh - 4000 * scale) / 2 + overviewPan.y;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(0deg)`;
+        });
+        window.addEventListener("pointerup", () => {
+          if (!dragState) return;
+          dragState = null;
+          world.classList.remove("no-transition");
+        });
+
+        drawFlightPaths();
+        goToStation(0);
+      })();
+    </script>
+  </body>
+</html>

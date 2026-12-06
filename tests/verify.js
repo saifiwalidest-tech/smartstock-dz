@@ -53,6 +53,22 @@ async function runTests() {
   assert.ok(drawingsJs.includes('id="bgGrid"'), "SVG pattern #bgGrid must be defined in drawings.js");
   assert.ok(!drawingsJs.includes("المكexpansionبوسة"), "Typo should be fixed in drawings.js");
 
+  const vm = require("node:vm");
+  for (const deck of [
+    { file: "defense.html", count: 9 },
+    { file: "pitch-deck.html", count: 13 }
+  ]) {
+    const deckHtml = fs.readFileSync(path.join(ROOT, "public", deck.file), "utf8");
+    const m = deckHtml.match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(m, `Missing inline script in ${deck.file}`);
+    new vm.Script(m[1]);
+    for (let i = 0; i < deck.count; i++) {
+      assert.ok(deckHtml.includes(`data-step="${i}"`), `Missing station ${i} in ${deck.file}`);
+    }
+    console.log(`   OK: ${deck.file} (${deck.count} stations)`);
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, "public", "smartstock_dz_logo.svg")), "Missing smartstock_dz_logo.svg");
+
   console.log("3. Testing ABC-VED, Reorder Point, BOM Readiness, and STEP export units...");
   const classified = classifyAbcVed(SEED_PARTS);
   assert.equal(classified.length, SEED_PARTS.length);
@@ -171,6 +187,16 @@ async function runTests() {
 
     const homeRes = await fetch(`${baseUrl}/`);
     assert.equal(homeRes.status, 200);
+
+    const defenseRes = await fetch(`${baseUrl}/defense.html`);
+    assert.equal(defenseRes.status, 200);
+
+    const pitchRes = await fetch(`${baseUrl}/pitch-deck.html`);
+    assert.equal(pitchRes.status, 200);
+
+    const logoRes = await fetch(`${baseUrl}/smartstock_dz_logo.svg`);
+    assert.equal(logoRes.status, 200);
+    assert.ok((logoRes.headers.get("content-type") || "").includes("image/svg+xml"));
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(tempDir, { recursive: true, force: true });
