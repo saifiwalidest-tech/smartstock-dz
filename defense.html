@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عرض مناقشة مذكرة الماستر (Prezi) | SmartStock DZ</title>
+    <link rel="icon" type="image/svg+xml" href="smartstock_dz_logo.svg" />
+    <style>
+      :root {
+        --bg-deep: #071412;
+        --card-bg: rgba(11, 29, 26, 0.94);
+        --card-border: rgba(16, 185, 129, 0.34);
+        --emerald: #10b981;
+        --emerald-soft: #34d399;
+        --blue: #0284c7;
+        --sky: #38bdf8;
+        --orange: #ea580c;
+        --orange-soft: #fb923c;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 20% 20%, #0d2b25 0%, #071412 65%, #040a09 100%);
+        color: var(--ink);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        user-select: none;
+      }
+
+      .viewport {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        cursor: grab;
+      }
+      .viewport:active { cursor: grabbing; }
+
+      .world {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5400px;
+        height: 3400px;
+        transform-origin: 0 0;
+        transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .world.no-transition { transition: none !important; }
+
+      .world-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+        background-size: 90px 90px;
+        pointer-events: none;
+      }
+
+      .world-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(115px);
+        opacity: 0.2;
+        pointer-events: none;
+      }
+
+      .flight-paths {
+        position: absolute;
+        inset: 0;
+        width: 5400px;
+        height: 3400px;
+        pointer-events: none;
+      }
+
+      .station {
+        position: absolute;
+        width: 1080px;
+        min-height: 620px;
+        background: var(--card-bg);
+        border: 1.5px solid var(--card-border);
+        border-radius: 24px;
+        padding: 30px 34px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        cursor: pointer;
+      }
+
+      .station.active {
+        border-color: var(--emerald-soft);
+        box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28), 0 36px 96px rgba(0, 0, 0, 0.72);
+        cursor: default;
+      }
+
+      .station-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.36);
+        color: var(--emerald-soft);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .station-badge .num {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--emerald);
+        color: #052e16;
+        font-weight: 900;
+        font-size: 12px;
+      }
+
+      .station h1, .station h2 {
+        margin: 0 0 8px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+      .station h2 { font-size: 27px; color: #ffffff; }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14.5px;
+        margin: 0 0 18px;
+        line-height: 1.55;
+      }
+
+      .title-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .emblem-box { display: flex; align-items: center; gap: 10px; }
+
+      .emblem-circle {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .ministry-text { text-align: center; line-height: 1.5; }
+      .ministry-text strong { display: block; font-size: 14px; color: var(--orange-soft); }
+      .ministry-text span { display: block; font-size: 13px; color: #e2e8f0; }
+
+      .thesis-title-banner {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(2, 132, 199, 0.14));
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        border-radius: 18px;
+        padding: 18px 22px;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .tag-1275 {
+        display: inline-block;
+        background: linear-gradient(90deg, #fb923c, #ea580c);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 12px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .thesis-title-banner h1 { font-size: 25px; color: #ffffff; margin: 0 0 8px; }
+      .thesis-title-banner p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+
+      .meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .meta-card {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 14px;
+        padding: 11px 14px;
+      }
+      .meta-card small { display: block; color: var(--sky); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+      .meta-card strong { display: block; font-size: 14px; color: #ffffff; line-height: 1.45; }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+      .panel {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 16px;
+        padding: 15px 17px;
+      }
+      .panel.emerald {
+        border-color: rgba(16, 185, 129, 0.42);
+        background: linear-gradient(145deg, rgba(16, 185, 129, 0.13), rgba(15, 23, 42, 0.72));
+      }
+      .panel.blue {
+        border-color: rgba(56, 189, 248, 0.4);
+        background: linear-gradient(145deg, rgba(2, 132, 199, 0.13), rgba(15, 23, 42, 0.72));
+      }
+      .panel.orange {
+        border-color: rgba(251, 146, 60, 0.45);
+        background: linear-gradient(145deg, rgba(234, 88, 12, 0.12), rgba(15, 23, 42, 0.72));
+      }
+
+      .panel h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--sky); display: flex; align-items: center; gap: 7px; }
+      .panel.emerald h3 { color: var(--emerald-soft); }
+      .panel.orange h3 { color: var(--orange-soft); }
+      .panel p, .panel li { margin: 0; font-size: 13.5px; color: #e2e8f0; line-height: 1.64; }
+
+      .clean-list { margin: 0; padding-right: 18px; display: grid; gap: 6px; }
+
+      .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+      .kpi-pill {
+        background: rgba(15, 23, 42, 0.74);
+        border: 1px solid rgba(52, 211, 153, 0.28);
+        border-radius: 14px;
+        padding: 11px;
+        text-align: center;
+      }
+      .kpi-pill strong { display: block; font-size: 22px; color: var(--emerald-soft); }
+      .kpi-pill span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      .problem-box {
+        background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(16, 185, 129, 0.13));
+        border-right: 5px solid var(--sky);
+        border-radius: 14px;
+        padding: 13px 17px;
+        margin-bottom: 14px;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #f8fafc;
+      }
+
+      .hyp-chip {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: rgba(15, 23, 42, 0.66);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .hyp-code {
+        background: var(--emerald);
+        color: #052e16;
+        font-weight: 900;
+        font-size: 12px;
+        padding: 3px 8px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .hyp-chip p { margin: 0; font-size: 13px; line-height: 1.55; color: #e2e8f0; }
+
+      table.mini-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+      table.mini-table th, table.mini-table td {
+        padding: 7px 9px;
+        text-align: right;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      table.mini-table th { color: var(--emerald-soft); font-weight: 700; background: rgba(16, 185, 129, 0.08); }
+
+      .status-pill {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      .status-pill.confirmed { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+      .status-pill.partial { background: rgba(234, 88, 12, 0.22); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.45); }
+
+      /* HUD Controls */
+      .hud-top {
+        position: fixed;
+        top: 14px;
+        right: 18px;
+        left: 18px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        pointer-events: none;
+      }
+
+      .hud-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        pointer-events: auto;
+        background: rgba(7, 20, 18, 0.86);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 14px;
+        padding: 7px 12px;
+        backdrop-filter: blur(10px);
+      }
+
+      .hud-btn {
+        border: 1px solid rgba(148, 163, 184, 0.26);
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        border-radius: 9px;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: all 0.16s ease;
+      }
+      .hud-btn:hover { border-color: var(--emerald-soft); color: #ffffff; background: rgba(16, 185, 129, 0.18); }
+      .hud-btn.primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); font-weight: 800; }
+      .hud-btn.primary:hover { background: var(--emerald-soft); }
+      .hud-btn.danger { background: #dc2626; border-color: #ef4444; color: #ffffff; }
+      .hud-btn.active { background: rgba(56, 189, 248, 0.24); border-color: var(--sky); color: #ffffff; }
+
+      .hud-bottom {
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(7, 20, 18, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 16px;
+        padding: 8px 14px;
+        backdrop-filter: blur(10px);
+        max-width: 96vw;
+      }
+
+      .step-dots { display: flex; align-items: center; gap: 6px; }
+      .step-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .step-dot.active { background: var(--emerald); color: #052e16; border-color: var(--emerald-soft); transform: scale(1.1); }
+
+      .slide-counter { font-size: 12.5px; color: #cbd5e1; font-weight: 700; white-space: nowrap; padding: 0 6px; }
+
+      .autoplay-bar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--emerald), var(--sky), var(--orange));
+        width: 0%;
+        z-index: 70;
+        transition: width 0.2s linear;
+      }
+
+      body.clean-record .hud-top,
+      body.clean-record .hud-bottom { opacity: 0.14; }
+      body.clean-record .hud-top:hover,
+      body.clean-record .hud-bottom:hover { opacity: 1; }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(6px);
+        z-index: 100;
+        display: none;
+        place-items: center;
+        padding: 16px;
+      }
+      .modal-backdrop.open { display: grid; }
+      .modal-card {
+        width: min(640px, 100%);
+        background: #0f172a;
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .modal-card h3 { margin: 0 0 14px; color: var(--emerald-soft); }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .form-grid label { display: grid; gap: 5px; font-size: 12.5px; color: #cbd5e1; }
+      .form-grid label.full { grid-column: 1 / -1; }
+      .form-grid input {
+        background: #1e293b;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 8px;
+        padding: 9px 11px;
+        color: #ffffff;
+        font: inherit;
+      }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+      .toast {
+        position: fixed;
+        top: 72px;
+        left: 20px;
+        z-index: 120;
+        background: #064e3b;
+        border: 1px solid var(--emerald-soft);
+        color: #ecfdf5;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        display: none;
+      }
+      .toast.visible { display: block; }
+
+      @media print {
+        @page { size: A4 landscape; margin: 8mm; }
+        html, body {
+          overflow: visible !important;
+          height: auto !important;
+          background: #071412 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .hud-top, .hud-bottom, .autoplay-bar, .flight-paths, .world-grid, .world-glow { display: none !important; }
+        .viewport, .world { position: static !important; width: auto !important; height: auto !important; transform: none !important; }
+        .station {
+          position: static !important;
+          transform: none !important;
+          width: 100% !important;
+          min-height: 0 !important;
+          margin: 0 0 18px !important;
+          page-break-after: always;
+          break-after: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="autoplayBar" class="autoplay-bar"></div>
+
+    <header class="hud-top">
+      <div class="hud-group">
+        <button id="overviewBtn" class="hud-btn" type="button" title="نظرة شاملة (O)">🗺️ نظرة شاملة</button>
+        <button id="autoplayBtn" class="hud-btn primary" type="button" title="تشغيل تلقائي كفيديو (P)">▶ تشغيل كفيديو</button>
+        <select id="speedSelect" class="hud-btn">
+          <option value="8000">8 ثوانٍ / شريحة</option>
+          <option value="12000" selected>12 ثانية / شريحة</option>
+          <option value="18000">18 ثانية / شريحة</option>
+        </select>
+        <button id="recordVideoBtn" class="hud-btn" type="button">🎬 تصدير فيديو (WebM)</button>
+      </div>
+      <div class="hud-group">
+        <a class="hud-btn" href="pitch-deck.html">📊 Pitch Deck 1275</a>
+        <a class="hud-btn" href="index.html">🚀 تشغيل MVP</a>
+        <button id="editMetaBtn" class="hud-btn" type="button">✏️ بيانات العنوان</button>
+        <button id="downloadHtmlBtn" class="hud-btn" type="button">💾 حفظ HTML</button>
+        <button id="printBtn" class="hud-btn" type="button">🖨️ طباعة / PDF</button>
+        <button id="fullscreenBtn" class="hud-btn" type="button" title="ملء الشاشة (F)">⛶</button>
+      </div>
+    </header>
+
+    <div id="viewport" class="viewport">
+      <div id="world" class="world">
+        <div class="world-grid"></div>
+        <div class="world-glow" style="width:920px;height:920px;background:#10b981;top:140px;left:2150px;"></div>
+        <div class="world-glow" style="width:980px;height:980px;background:#0284c7;top:1250px;left:450px;"></div>
+        <div class="world-glow" style="width:940px;height:940px;background:#ea580c;top:1950px;left:3250px;"></div>
+
+        <svg id="flightPaths" class="flight-paths" viewBox="0 0 5400 3400"></svg>
+
+        <!-- STATION 1: Title Slide -->
+        <section class="station" data-step="0" data-x="2700" data-y="440" data-scale="1" data-rot="0" style="left:2160px; top:130px;">
+          <div class="title-header">
+            <div class="emblem-box">
+              <div class="emblem-circle" title="شعار وزارة التعليم العالي">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8">
+                  <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                  <path d="M9 12l2 2 4-4" stroke="#fb923c" stroke-width="2"/>
+                </svg>
+              </div>
+              <div style="font-size:12px; color:#cbd5e1;">
+                <strong style="color:#34d399; display:block;">وزارة التعليم العالي</strong>
+                <span>والبحث العلمي</span>
+              </div>
+            </div>
+
+            <div class="ministry-text">
+              <strong>الجمهورية الجزائرية الديمقراطية الشعبية</strong>
+              <span id="metaUniversity" style="color:#38bdf8; font-weight:700;">جامعة محمد خيضر بسكرة — (قابل للتعديل)</span>
+              <span id="metaFaculty">كلية العلوم الاقتصادية والتجارية وعلوم التسيير · تخصص اللوجيستيك والنقل الدولي</span>
+            </div>
+
+            <div class="emblem-box">
+              <div style="font-size:12px; color:#cbd5e1; text-align:left;">
+                <strong style="color:#fb923c; display:block;">SmartStock DZ</strong>
+                <span>القرار 1275</span>
+              </div>
+              <div class="emblem-circle">
+                <img src="smartstock_dz_logo.svg" alt="SmartStock DZ Logo" width="46" height="46" />
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-title-banner">
+            <span class="tag-1275">مذكرة ماستر أكاديمي ومشروع مؤسسة ناشئة (القرار الوزاري 1275)</span>
+            <h1>التسيير الذكي للمخزون في المؤسسات الصناعية باستخدام مصفوفة ABC-VED ونقطة إعادة الطلب</h1>
+            <p>دراسة حالة <strong>مديرية الصيانة بسوناطراك (بسكرة)</strong> وتصميم مخطط أعمال المنصة الناشئة <strong>SmartStock DZ (سمارت ستوك ديزاد)</strong></p>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <small>إعداد الطالب(ة)</small>
+              <strong id="metaStudent">سيف الدريدي / الباحث(ة): ................</strong>
+            </div>
+            <div class="meta-card">
+              <small>تحت إشراف الأستاذ(ة)</small>
+              <strong id="metaSupervisor">د. / أ.د. ..........................</strong>
+            </div>
+            <div class="meta-card">
+              <small>السنة الجامعية</small>
+              <strong id="metaYear">2025 / 2026</strong>
+            </div>
+            <div class="meta-card" style="grid-column: 1 / -1;">
+              <small>أعضاء لجنة المناقشة</small>
+              <strong id="metaCommittee">رئيس اللجنة: .................... · المشرف/المقرر: .................... · الممتحن: .................... · ممثل الحاضنة: ....................</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATION 2: Introduction, Problem & Hypotheses -->
+        <section class="station" data-step="1" data-x="4200" data-y="680" data-scale="0.95" data-rot="-3" style="left:3660px; top:370px; transform:rotate(-3deg);">
+          <div class="station-badge"><span class="num">2</span> المقدمة والإشكالية والفرضيات</div>
+          <h2>مفارقة المخزون الصناعي: تجميد رأس المال مقابل توقف الإنتاج</h2>
+          <p class="subtitle">سياق اللوجستيك والنقل الدولي، التمويل الخارجي والصرف، والاعتمادات المستندية لاستيراد قطع الغيار</p>
+
+          <div class="kpi-row">
+            <div class="kpi-pill"><strong>ABC</strong><span>معيار القيمة المالية والاعتمادات</span></div>
+            <div class="kpi-pill"><strong>VED</strong><span>معيار الحيوية التشغيلية والسلامة</span></div>
+            <div class="kpi-pill"><strong>Lead Time</strong><span>مخاطر التوريد الدولي والجمارك</span></div>
+            <div class="kpi-pill"><strong>IAS 2 / 07-11</strong><span>الصورة الصادقة للمخزون</span></div>
+          </div>
+
+          <div class="problem-box">
+            <strong>الإشكالية الرئيسية:</strong> كيف يمكن للدمج بين أدوات التصنيف المزدوج (ABC-VED)، ونماذج التنبؤ بنقطة إعادة الطلب ومخاطر التوريد الدولي، والرقمنة عبر منصة SaaS ناشئة (<strong>SmartStock DZ</strong>)، أن يحل معضلة تسيير المخزون الصناعي ويقلل المخزون الراكد ويمنع نفاد القطع الحيوية؟
+          </div>
+
+          <div class="grid-2">
+            <div class="hyp-chip"><span class="hyp-code">H1</span><p>الاعتماد على التسيير التقليدي أو تحليل ABC وحده يؤدي لتراكم مخزون راكد مع تعريض القطع الحيوية منخفضة الثمن للنفاد.</p></div>
+            <div class="hyp-chip"><span class="hyp-code">H2</span><p>الدمج بين مصفوفة ABC-VED ونقطة إعادة الطلب المعدّلة بمخاطر النقل الدولي يحسن كفاءة التموين ويمنع توقف المعدات الحرجة.</p></div>
+            <div class="hyp-chip"><span class="hyp-code">H3</span><p>ربط قرار الشراء بدورة حياة القطعة حسب توصيات المصنع يمنع الشراء المتأخر قبل بلوغ مخزون الأمان.</p></div>
+            <div class="hyp-chip"><span class="hyp-code">H4</span><p>تجسيد النموذج في منصة SaaS جزائرية (SmartStock DZ) يحقق جدوى اقتصادية ومالية قابلة للتجسيد تحت القرار 1275.</p></div>
+          </div>
+        </section>
+
+        <!-- STATION 3: Reasons & Objectives -->
+        <section class="station" data-step="2" data-x="4350" data-y="1650" data-scale="0.95" data-rot="2" style="left:3810px; top:1340px; transform:rotate(2deg);">
+          <div class="station-badge"><span class="num">3</span> أسباب اختيار الموضوع وأهدافه</div>
+          <h2>دوافع البحث وأهدافه الأكاديمية والريادية (1275)</h2>
+          <p class="subtitle">تقاطع تخصص اللوجيستيك والنقل الدولي مع حاجة المؤسسات الجزائرية إلى حلول رقمية متخصصة</p>
+
+          <div class="grid-3">
+            <div class="panel orange">
+              <h3>🎯 أسباب اختيار الموضوع</h3>
+              <ul class="clean-list">
+                <li>الارتباط المباشر بتخصص <strong>اللوجيستيك والنقل الدولي</strong> وسلاسل الإمداد الصناعية.</li>
+                <li>حساسية قطاع الطاقة والصيانة (سوناطراك بسكرة) لطول آجال التوريد وتقلبات الصرف.</li>
+                <li>قصور برامج المحاسبة وجداول <strong>Excel</strong> في احتساب الحيوية التشغيلية <strong>VED</strong>.</li>
+                <li>انخراط المشروع في <strong>القرار الوزاري 1275</strong> لتحويل البحث إلى شركة ناشئة.</li>
+              </ul>
+            </div>
+
+            <div class="panel emerald">
+              <h3>🧭 أهداف البحث</h3>
+              <ul class="clean-list">
+                <li>تأصيل المفاهيم الكمية والمحاسبية للمخزون (<strong>EOQ</strong>، <strong>ROP</strong>، معيار <strong>IAS 2</strong>، القانون <strong>07-11</strong>).</li>
+                <li>تطبيق مصفوفة <strong>ABC-VED</strong> على قطع غيار الصيانة الصناعية.</li>
+                <li>ربط مؤشرات الجرد الشهري بدورة حياة المصنع ومعامل خطر النقل.</li>
+                <li>بناء <strong>مخطط أعمال متكامل</strong> ونموذج أولي حي لمنصة <strong>SmartStock DZ</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="panel blue">
+              <h3>🚀 النتائج المنتظرة</h3>
+              <ul class="clean-list">
+                <li>خارطة رقابة انتقائية تركز الجهد اليومي على خلايا الخطر <strong>A-V / B-V</strong>.</li>
+                <li>تقليص الأموال المجمدة في المخزون الراكد (<strong>C-D</strong>).</li>
+                <li>نموذج أولي تفاعلي (<strong>MVP</strong>) جاهز للاختبار الميداني <strong>Pilot</strong> لدى 3 مؤسسات.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATION 4: Methodology & Scope -->
+        <section class="station" data-step="3" data-x="2950" data-y="1500" data-scale="0.92" data-rot="-2" style="left:2410px; top:1190px; transform:rotate(-2deg);">
+          <div class="station-badge"><span class="num">4</span> منهجية البحث وحدوده</div>
+          <h2>المناهج المتبعة، الحدود، وأدوات جمع البيانات</h2>
+          <p class="subtitle">منهجية علمية متكاملة تربط التحليل النظري بدراسة الحالة والتصميم الهندسي-التجاري</p>
+
+          <div class="grid-2">
+            <div class="panel emerald">
+              <h3>🔬 المناهج العلمية المعتمدة</h3>
+              <ul class="clean-list">
+                <li><strong>المنهج الوصفي:</strong> لتأصيل مفاهيم اللوجستيك الصناعي، أنواع المخزون، وتكاليفه.</li>
+                <li><strong>المنهج التحليلي والكمي:</strong> لحساب الاستهلاك السنوي، نسب <strong>ABC</strong>، ونقطة إعادة الطلب المعدّلة.</li>
+                <li><strong>منهج دراسة الحالة:</strong> إسقاط التصنيف على قطع غيار الصيانة بمديرية بسكرة.</li>
+                <li><strong>منهجية تصميم نموذج الأعمال (Lean / 1275):</strong> لإعداد التحليل الاستراتيجي والمالي للمنصة.</li>
+              </ul>
+            </div>
+
+            <div class="panel blue">
+              <h3>📍 حدود الدراسة وأدوات الجمع</h3>
+              <ul class="clean-list">
+                <li><strong>الحدود المكانية:</strong> مديرية الصيانة بسوناطراك بسكرة (نموذج صناعي) + السوق الجزائري <strong>B2B</strong> للمنصة.</li>
+                <li><strong>الحدود الزمانية:</strong> الإطار التنظيمي 2007–2026، وتوقعات خطة الأعمال لـ <strong>3 سنوات</strong> (السنة 1–3) وأفق 5 سنوات.</li>
+                <li><strong>أدوات جمع البيانات:</strong> القوانين الجزائرية (07-11، 08-156، 09-110)، المعايير الدولية (IAS 2)، بيانات الصيانة، وتقارير <strong>DataReportal 2026</strong> و<strong>Startup.dz</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATION 5: Theoretical Framework -->
+        <section class="station" data-step="4" data-x="1300" data-y="700" data-scale="0.95" data-rot="3" style="left:760px; top:390px; transform:rotate(3deg);">
+          <div class="station-badge"><span class="num">5</span> الإطار النظري (ملخص مركّز)</div>
+          <h2>اللوجستيك الصناعي، تكاليف المخزون، ومصفوفة ABC-VED</h2>
+          <p class="subtitle">توليفة علمية بين الاقتصاد، المحاسبة، وسلاسل الإمداد الدولية دون حشو نصي</p>
+
+          <div class="grid-4">
+            <div class="panel emerald">
+              <h3>🏭 اللوجستيك الصناعي</h3>
+              <p>إدارة التدفقات عبر 3 مستويات: <strong>المنبع</strong> (الموردون والتمويل الدولي)، <strong>الوسيط</strong> (المخازن والفحص)، و<strong>المصب</strong> (ورشات الإنتاج والصيانة).</p>
+            </div>
+            <div class="panel orange">
+              <h3>⚖️ مصفوفة التكاليف</h3>
+              <p>الموازنة بين <strong>تكلفة الطلبية</strong>، <strong>تكلفة الاحتفاظ</strong> (رأس المال المجمد والتقادم)، و<strong>تكلفة النفاد</strong> التي قد تفوق ثمن القطعة أضعافاً.</p>
+            </div>
+            <div class="panel blue">
+              <h3>📦 النماذج والإطار القانوني</h3>
+              <p>نموذج <strong>EOQ</strong> و<strong>ROP</strong> ومخزون الأمان + التقييم بأقل التكلفة أو صافي القيمة القابلة للتحقق (<strong>IAS 2</strong> والقانون <strong>07-11</strong> والمرسوم <strong>09-110</strong>).</p>
+            </div>
+            <div class="panel">
+              <h3>🎛️ مصفوفة ABC-VED</h3>
+              <p>دمج مبدأ باريتو المالي (<strong>A/B/C</strong>) بالحيوية الفنية (<strong>V/E/D</strong>) لإنتاج 9 خلايا تحدد شدة الرقابة وسياسة التموين.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATION 6: Applied & Field Study (Case + MVP) -->
+        <section class="station" data-step="5" data-x="1150" data-y="1760" data-scale="0.95" data-rot="-2" style="left:610px; top:1450px; transform:rotate(-2deg);">
+          <div class="station-badge"><span class="num">6</span> الدراسة التطبيقية والميدانية</div>
+          <h2>حالة سوناطراك بسكرة + النموذج الأولي الحي SmartStock DZ</h2>
+          <p class="subtitle">من تشخيص قطع غيار الصيانة الحرجة إلى منصة SaaS متعددة الشركات تعمل فعلياً</p>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="panel emerald">
+              <h3>🛢️ القالب الصناعي الميداني (سوناطراك بسكرة)</h3>
+              <ul class="clean-list">
+                <li>تغطية <strong>7 منظومات صيانة</strong>: المضخات، الضواغط، الكهرباء، التحكم والقياس، السلامة، المعدات المساعدة، والمواد العامة (<strong>+44 قطعة نموذجية</strong>).</li>
+                <li>ربط قطع الغيار مثل <strong>Mechanical Seals</strong> و<strong>PLC I/O</strong> بمعامل خطر النقل الدولي وفترة التوريد.</li>
+                <li>تطوير <strong>معاينة هندسية 2D/3D CAD</strong>، تفكيك <strong>BOM</strong>، وتصدير ملفات <strong>ISO STEP</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="panel blue">
+              <h3>💻 مخطط أعمال SmartStock DZ (السوق والتسعير)</h3>
+              <ul class="clean-list">
+                <li><strong>السوق المستهدف (SOM):</strong> بلوغ <strong>85 مؤسسة</strong> في 3 سنوات (انطلاقاً من 10 مؤسسات سنة 1، و35 سنة 2)، و<strong>250</strong> في 5 سنوات.</li>
+                <li><strong>البيئة الرقمية (DataReportal 2026):</strong> 37.8 مليون مستخدم إنترنت بالجزائر (79.5% نفاذ).</li>
+                <li><strong>باقات التسعير:</strong> Starter (18,000 دج)، Pro (38,000 دج)، Enterprise (85,000 دج) + إعداد 80–180 ألف دج.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel orange">
+            <h3>⚙️ البنية التقنية ومسار التشغيل في المنصة</h3>
+            <p>نموذج <strong>MVP</strong> عامل على <strong>Node.js + Python AI + PostgreSQL Schema</strong> يدعم عزل الشركات بكود خاص، الجرد الشهري الذكي، دورة حياة المصنع، استيراد <strong>Excel CSV</strong>، ومسار الموافقات حتى الاستلام.</p>
+          </div>
+        </section>
+
+        <!-- STATION 7: Analytical Tools & Financial/Operational Results -->
+        <section class="station" data-step="6" data-x="2300" data-y="2650" data-scale="0.95" data-rot="2" style="left:1760px; top:2340px; transform:rotate(2deg);">
+          <div class="station-badge"><span class="num">7</span> أدوات التحليل والنتائج الرئيسية</div>
+          <h2>مخرجات تصنيف ABC-VED والنتائج المالية (3 سنوات)</h2>
+          <p class="subtitle">نمو رقم الأعمال (+305% ثم +131%) وتحقيق التعادل عند 18 عميلاً مع قابلية التوسع SaaS</p>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>📈 منحنى نمو رقم الأعمال ونتيجة الاستغلال (مليون دج)</h3>
+              <svg viewBox="0 0 460 195" style="width:100%; height:auto; display:block;">
+                <line x1="46" y1="20" x2="46" y2="155" stroke="#475569" stroke-width="1.5"/>
+                <line x1="46" y1="155" x2="435" y2="155" stroke="#475569" stroke-width="1.5"/>
+                <line x1="46" y1="110" x2="435" y2="110" stroke="#334155" stroke-dasharray="4 4"/>
+                <line x1="46" y1="65" x2="435" y2="65" stroke="#334155" stroke-dasharray="4 4"/>
+                <!-- Bars for Revenue: Y1=4.86M, Y2=19.68M, Y3=45.52M -->
+                <rect x="85" y="142" width="46" height="13" rx="4" fill="#38bdf8"/>
+                <text x="108" y="136" fill="#e2e8f0" font-size="11" text-anchor="middle">4.86M</text>
+                <rect x="205" y="102" width="46" height="53" rx="4" fill="#38bdf8"/>
+                <text x="228" y="96" fill="#e2e8f0" font-size="11" text-anchor="middle">19.68M</text>
+                <rect x="325" y="32" width="46" height="123" rx="4" fill="#10b981"/>
+                <text x="348" y="25" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">45.52M</text>
+                <!-- EBIT Bars: Y1=-3.14M, Y2=+4.28M, Y3=+17.72M -->
+                <rect x="137" y="155" width="32" height="12" rx="3" fill="#ea580c"/>
+                <text x="153" y="180" fill="#fdba74" font-size="10" text-anchor="middle">-3.14M</text>
+                <rect x="257" y="143" width="32" height="12" rx="3" fill="#fb923c"/>
+                <text x="273" y="138" fill="#fdba74" font-size="10" text-anchor="middle">+4.28M</text>
+                <rect x="377" y="107" width="32" height="48" rx="3" fill="#f59e0b"/>
+                <text x="393" y="101" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">+17.72M</text>
+                <!-- Year labels -->
+                <text x="125" y="192" fill="#94a3b8" font-size="11" text-anchor="middle">السنة 1 (10 عملاء)</text>
+                <text x="245" y="192" fill="#94a3b8" font-size="11" text-anchor="middle">السنة 2 (35 عميلاً)</text>
+                <text x="365" y="192" fill="#94a3b8" font-size="11" text-anchor="middle">السنة 3 (85 عميلاً)</text>
+              </svg>
+              <p style="font-size:12px; color:#cbd5e1; margin-top:4px;">🟦/🟩 رقم الأعمال الإجمالي · 🟧 نتيجة الاستغلال (EBIT: هامش 21.7% س2 ثم 38.9% س3)</p>
+            </div>
+
+            <div class="panel">
+              <h3>💰 المؤشرات المالية وعتبة المردودية</h3>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>المؤشر المالي</th><th>السنة 1</th><th>السنة 2</th><th>السنة 3</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>عدد العملاء النشطين</td><td>10</td><td>35</td><td><strong>85</strong></td></tr>
+                  <tr><td>رقم الأعمال (دج)</td><td>4,860,000</td><td>19,680,000</td><td><strong>45,520,000</strong></td></tr>
+                  <tr><td>مجموع الأعباء (دج)</td><td>8,000,000</td><td>15,400,000</td><td>27,800,000</td></tr>
+                  <tr><td>النتيجة قبل الضريبة</td><td style="color:#fdba74;">-3,740,000</td><td style="color:#6ee7b7;">+3,530,000</td><td style="color:#6ee7b7;"><strong>+16,820,000</strong></td></tr>
+                  <tr><td>الميزانية الافتتاحية</td><td colspan="3"><strong>5,500,000 دج</strong> (مؤسسون 1.5M + حاضنة/ASF 3M + قرض 1M)</td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:12.5px; color:#6ee7b7; margin-top:9px;">
+                ⚖️ <strong>عتبة المردودية:</strong> 650,000 ÷ 38,000 ≈ <strong>18 عميل Pro</strong> (15–20 مع رسوم الإعداد)، واسترجاع الاستثمار في <strong>أقل من 3 سنوات</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATION 8: Hypotheses Testing -->
+        <section class="station" data-step="7" data-x="4050" data-y="2650" data-scale="0.95" data-rot="-3" style="left:3510px; top:2340px; transform:rotate(-3deg);">
+          <div class="station-badge"><span class="num">8</span> اختبار الفرضيات</div>
+          <h2>ملخص اختبار ومناقشة فرضيات الدراسة</h2>
+          <p class="subtitle">التحقق التطبيقي والمالي من صحة الفرضيات انطلاقاً من النموذج الأولي وبيانات دراسة الحالة</p>
+
+          <table class="mini-table" style="font-size:14px; background:rgba(15,23,42,0.6); border-radius:14px; overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="width:90px;">الفرضية</th>
+                <th>المحتوى</th>
+                <th style="width:150px;">القرار</th>
+                <th>الإثبات التطبيقي والمالي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H1</strong></td>
+                <td>قصور التسيير التقليدي وABC الأحادي</td>
+                <td><span class="status-pill confirmed">مثبتة كلياً ✓</span></td>
+                <td>إهمال البعد الحيوي يعرض قطعاً منخفضة الثمن (C-V مثل الرشاشات والمصافي) للنفاد ويراكم مواد C-D راكدة.</td>
+              </tr>
+              <tr>
+                <td><strong>H2</strong></td>
+                <td>فاعلية الدمج ABC-VED + نقطة الطلب المعدّلة</td>
+                <td><span class="status-pill confirmed">مثبتة كلياً ✓</span></td>
+                <td>المصفوفة فرزت 9 خلايا سياساتية مع احتساب معامل خطر النقل الدولي (1.15–1.25) لضبط وقت الطلب بدقة.</td>
+              </tr>
+              <tr>
+                <td><strong>H3</strong></td>
+                <td>ربط الشراء بدورة حياة القطعة للمصنع</td>
+                <td><span class="status-pill confirmed">مثبتة كلياً ✓</span></td>
+                <td>وحدة Lifecycle في المنصة تطلق نافذة الشراء قبل نهاية العمر بمقدار (فترة التوريد + هامش الخطر) دون انتظار نفاد الأمان.</td>
+              </tr>
+              <tr>
+                <td><strong>H4</strong></td>
+                <td>الجدوى الاقتصادية لمنصة SmartStock DZ</td>
+                <td><span class="status-pill confirmed">مثبتة كلياً ✓</span></td>
+                <td>بلوغ التعادل عند 18 عميلاً، هامش تشغيل 38.9% في السنة 3، واسترجاع الاستثمار خلال أقل من 3 سنوات مع MVP جاهز.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- STATION 9: Conclusion & Recommendations (Resolution 1275) -->
+        <section class="station" data-step="8" data-x="2700" data-y="1980" data-scale="1.02" data-rot="0" style="left:2160px; top:1670px;">
+          <div class="station-badge"><span class="num">9</span> الخاتمة والتوصيات (القرار 1275)</div>
+          <h2>الاستنتاجات العملية وتجسيد المؤسسة الناشئة SmartStock DZ</h2>
+          <p class="subtitle">توصيات موجهة لصناع القرار والمؤسسات الصناعية والحاضنات وفق القرار 1275</p>
+
+          <div class="problem-box" style="border-right-color: var(--emerald); margin-bottom:14px;">
+            <strong>الخلاصة الجوهرية:</strong> «SmartStock DZ لا يبيع جدول مخزون، بل يبيع قراراً استباقياً ذكياً قبل وقوع الخطر» — يجمع بين الصرامة العلمية (ABC-VED + ROP + IAS 2) والجاهزية الرقمية الفعلية القابلة للتسويق B2B.
+          </div>
+
+          <div class="grid-3">
+            <div class="panel emerald">
+              <h3>🏭 للمؤسسات الصناعية</h3>
+              <ul class="clean-list">
+                <li>الانتقال من الجرد اليدوي وExcel إلى تصنيف <strong>ABC-VED</strong> الموحد.</li>
+                <li>تشكيل لجان فنية (صيانة + مخزن + تموين) لضبط <strong>VED</strong> ودورة الحياة.</li>
+                <li>توجيه الرقابة اليومية لخلايا <strong>A-V / B-V</strong> وتقليص راكد <strong>C-D</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="panel blue">
+              <h3>💻 للتطوير التقني والرقمي</h3>
+              <ul class="clean-list">
+                <li>الترقية إلى نسخة إنتاجية (<strong>Next.js / NestJS / PostgreSQL / FastAPI</strong>).</li>
+                <li>الربط مع أنظمة <strong>ERP / CMMS</strong> ودعم تتبع الباركود و<strong>3D CAD / STEP</strong>.</li>
+                <li>الامتثال الكامل لـ <strong>المرسوم 09-110</strong> وحماية البيانات وأثر المراجعة.</li>
+              </ul>
+            </div>
+
+            <div class="panel orange">
+              <h3>🚀 وفق القرار 1275 (Startup.dz)</h3>
+              <ul class="clean-list">
+                <li>إيداع ملف <strong>وسم مشروع مبتكر</strong> ثم تأسيس الشركة للحصول على <strong>وسم مؤسسة ناشئة</strong>.</li>
+                <li>تنفيذ <strong>3 تجارب Pilot</strong> خلال 6 أشهر داخل مؤسسات صناعية حقيقية.</li>
+                <li>استهداف <strong>10 عقود</strong> بالسنة 1 و<strong>85 مؤسسة</strong> بالسنة 3 بدعم الحاضنة و<strong>ASF</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="hud-bottom" aria-label="التحكم في العرض">
+      <button id="prevBtn" class="hud-btn" type="button" title="السابق">❮ السابق</button>
+      <div id="stepDots" class="step-dots"></div>
+      <span id="slideCounter" class="slide-counter">1 / 9</span>
+      <button id="nextBtn" class="hud-btn primary" type="button" title="التالي">التالي ❯</button>
+    </nav>
+
+    <div id="metaModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card">
+        <h3>✏️ تعديل بيانات شريحة العنوان</h3>
+        <form id="metaForm" class="form-grid">
+          <label>الجامعة<input name="university" required /></label>
+          <label>الكلية والتخصص<input name="faculty" required /></label>
+          <label>اسم الطالب(ة)<input name="student" required /></label>
+          <label>اسم المشرف(ة)<input name="supervisor" required /></label>
+          <label>السنة الجامعية<input name="year" required /></label>
+          <label class="full">أعضاء لجنة المناقشة<input name="committee" required /></label>
+          <div class="modal-actions" style="grid-column: 1 / -1;">
+            <button id="closeMetaBtn" class="hud-btn" type="button">إلغاء</button>
+            <button class="hud-btn primary" type="submit">حفظ وتحديث</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const world = document.getElementById("world");
+        const viewport = document.getElementById("viewport");
+        const stations = Array.from(document.querySelectorAll(".station"));
+        const stepDotsEl = document.getElementById("stepDots");
+        const slideCounterEl = document.getElementById("slideCounter");
+        const autoplayBtn = document.getElementById("autoplayBtn");
+        const autoplayBar = document.getElementById("autoplayBar");
+        const speedSelect = document.getElementById("speedSelect");
+        const overviewBtn = document.getElementById("overviewBtn");
+        const recordBtn = document.getElementById("recordVideoBtn");
+
+        const STORAGE_KEY = "smartstock-dz-defense-meta-v1";
+        let currentIndex = 0;
+        let isOverview = false;
+        let autoplayTimer = null;
+        let progressInterval = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        stations.forEach((st, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-dot";
+          btn.textContent = String(idx + 1);
+          btn.title = st.querySelector("h2, h1")?.textContent || `الشريحة ${idx + 1}`;
+          btn.addEventListener("click", () => {
+            stopAutoplay();
+            goToStation(idx);
+          });
+          stepDotsEl.appendChild(btn);
+        });
+
+        function drawFlightPaths() {
+          const svg = document.getElementById("flightPaths");
+          let html = `
+            <defs>
+              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.72"/>
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.75"/>
+              </linearGradient>
+            </defs>
+          `;
+          for (let i = 0; i < stations.length - 1; i++) {
+            const a = { x: Number(stations[i].dataset.x), y: Number(stations[i].dataset.y) };
+            const b = { x: Number(stations[i + 1].dataset.x), y: Number(stations[i + 1].dataset.y) };
+            const mx = (a.x + b.x) / 2 + (i % 2 === 0 ? 120 : -120);
+            const my = (a.y + b.y) / 2 - 110;
+            html += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="url(#pathGrad)" stroke-width="4" stroke-dasharray="14 10" />`;
+          }
+          svg.innerHTML = html;
+        }
+
+        function updateCameraToStation(index) {
+          const st = stations[index];
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const cx = Number(st.dataset.x);
+          const cy = Number(st.dataset.y);
+          const rot = Number(st.dataset.rot || 0);
+          const baseScale = Number(st.dataset.scale || 1);
+          const fitScale = Math.min((vw * 0.88) / 1080, (vh * 0.8) / 640) * baseScale;
+          const rad = (-rot * Math.PI) / 180;
+          const cos = Math.cos(rad);
+          const sin = Math.sin(rad);
+          const tx = vw / 2 - (cx * cos - cy * sin) * fitScale;
+          const ty = vh / 2 - (cx * sin + cy * cos) * fitScale;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${fitScale}) rotate(${-rot}deg)`;
+        }
+
+        function enterOverview() {
+          isOverview = true;
+          overviewBtn.classList.add("active");
+          stations.forEach((s) => s.classList.remove("active"));
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const scale = Math.min((vw * 0.92) / 4800, (vh * 0.86) / 3100);
+          const tx = (vw - 5400 * scale) / 2;
+          const ty = (vh - 3400 * scale) / 2;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(0deg)`;
+        }
+
+        function goToStation(index) {
+          currentIndex = Math.max(0, Math.min(stations.length - 1, index));
+          isOverview = false;
+          overviewBtn.classList.remove("active");
+          stations.forEach((st, i) => st.classList.toggle("active", i === currentIndex));
+          Array.from(stepDotsEl.children).forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+          slideCounterEl.textContent = `${currentIndex + 1} / ${stations.length}`;
+          updateCameraToStation(currentIndex);
+        }
+
+        function nextStation() {
+          if (isOverview) { goToStation(currentIndex); return; }
+          if (currentIndex < stations.length - 1) goToStation(currentIndex + 1);
+          else enterOverview();
+        }
+
+        function prevStation() {
+          if (isOverview) { goToStation(currentIndex); return; }
+          if (currentIndex > 0) goToStation(currentIndex - 1);
+          else enterOverview();
+        }
+
+        stations.forEach((st, idx) => {
+          st.addEventListener("click", (e) => {
+            if (isOverview || idx !== currentIndex) {
+              e.stopPropagation();
+              stopAutoplay();
+              goToStation(idx);
+            }
+          });
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => { stopAutoplay(); nextStation(); });
+        document.getElementById("prevBtn").addEventListener("click", () => { stopAutoplay(); prevStation(); });
+        overviewBtn.addEventListener("click", () => {
+          stopAutoplay();
+          isOverview ? goToStation(currentIndex) : enterOverview();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (document.getElementById("metaModal").classList.contains("open")) return;
+          if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") {
+            e.preventDefault(); stopAutoplay(); nextStation();
+          } else if (e.key === "ArrowRight" || e.key === "PageUp") {
+            e.preventDefault(); stopAutoplay(); prevStation();
+          } else if (e.key === "Home") {
+            stopAutoplay(); goToStation(0);
+          } else if (e.key === "End") {
+            stopAutoplay(); goToStation(stations.length - 1);
+          } else if (e.key.toLowerCase() === "o") {
+            stopAutoplay(); isOverview ? goToStation(currentIndex) : enterOverview();
+          } else if (e.key.toLowerCase() === "p") {
+            toggleAutoplay();
+          } else if (e.key.toLowerCase() === "f") {
+            toggleFullscreen();
+          }
+        });
+
+        function startAutoplay(fromStart = false) {
+          stopAutoplay();
+          if (fromStart) goToStation(0);
+          autoplayBtn.classList.add("active");
+          autoplayBtn.textContent = "⏸ إيقاف التشغيل";
+          const duration = Number(speedSelect.value || 12000);
+          let elapsed = 0;
+          autoplayBar.style.width = "0%";
+          progressInterval = setInterval(() => {
+            elapsed += 100;
+            autoplayBar.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+          }, 100);
+          autoplayTimer = setInterval(() => {
+            elapsed = 0;
+            if (currentIndex < stations.length - 1) goToStation(currentIndex + 1);
+            else {
+              enterOverview();
+              stopAutoplay();
+              if (mediaRecorder && mediaRecorder.state === "recording") {
+                setTimeout(() => mediaRecorder.stop(), 1500);
+              }
+            }
+          }, duration);
+        }
+
+        function stopAutoplay() {
+          clearInterval(autoplayTimer);
+          clearInterval(progressInterval);
+          autoplayTimer = null;
+          progressInterval = null;
+          autoplayBar.style.width = "0%";
+          autoplayBtn.classList.remove("active");
+          autoplayBtn.textContent = "▶ تشغيل كفيديو";
+        }
+
+        function toggleAutoplay() {
+          if (autoplayTimer) stopAutoplay();
+          else startAutoplay(false);
+        }
+        autoplayBtn.addEventListener("click", toggleAutoplay);
+
+        recordBtn.addEventListener("click", async () => {
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop(); stopAutoplay(); return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+            showToast("المتصفح لا يدعم التسجيل المباشر؛ يمكنك استخدام التشغيل التلقائي أو حفظ HTML.");
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true });
+            recordedChunks = [];
+            const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+            mediaRecorder = new MediaRecorder(stream, { mimeType: mime });
+            mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
+            mediaRecorder.onstop = () => {
+              document.body.classList.remove("clean-record");
+              recordBtn.classList.remove("danger");
+              recordBtn.textContent = "🎬 تصدير فيديو (WebM)";
+              stream.getTracks().forEach((t) => t.stop());
+              const blob = new Blob(recordedChunks, { type: "video/webm" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "SmartStock-DZ-Defense-Prezi.webm";
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast("تم تصدير فيديو المناقشة بصيغة WebM!");
+            };
+            document.body.classList.add("clean-record");
+            recordBtn.classList.add("danger");
+            recordBtn.textContent = "⏹ إيقاف وحفظ الفيديو";
+            mediaRecorder.start(250);
+            startAutoplay(true);
+            showToast("بدأ التسجيل التلقائي للعرض من الشريحة 1 إلى 9...");
+          } catch {
+            showToast("تم إلغاء تسجيل الفيديو.");
+          }
+        });
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+        document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+        document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+        document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+          const clone = document.documentElement.cloneNode(true);
+          const blob = new Blob(["<!doctype html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "SmartStock-DZ-Defense-Prezi.html";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("تم حفظ نسخة مستقلة من عرض المناقشة!");
+        });
+
+        const metaModal = document.getElementById("metaModal");
+        const metaForm = document.getElementById("metaForm");
+
+        function applyMeta(data) {
+          document.getElementById("metaUniversity").textContent = data.university;
+          document.getElementById("metaFaculty").textContent = data.faculty;
+          document.getElementById("metaStudent").textContent = data.student;
+          document.getElementById("metaSupervisor").textContent = data.supervisor;
+          document.getElementById("metaYear").textContent = data.year;
+          document.getElementById("metaCommittee").textContent = data.committee;
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved) applyMeta(saved);
+        } catch {}
+
+        document.getElementById("editMetaBtn").addEventListener("click", () => {
+          metaForm.elements.university.value = document.getElementById("metaUniversity").textContent;
+          metaForm.elements.faculty.value = document.getElementById("metaFaculty").textContent;
+          metaForm.elements.student.value = document.getElementById("metaStudent").textContent;
+          metaForm.elements.supervisor.value = document.getElementById("metaSupervisor").textContent;
+          metaForm.elements.year.value = document.getElementById("metaYear").textContent;
+          metaForm.elements.committee.value = document.getElementById("metaCommittee").textContent;
+          metaModal.classList.add("open");
+        });
+        document.getElementById("closeMetaBtn").addEventListener("click", () => metaModal.classList.remove("open"));
+        metaForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(metaForm).entries());
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          applyMeta(data);
+          metaModal.classList.remove("open");
+          showToast("تم تحديث بيانات شريحة العنوان بنجاح!");
+        });
+
+        function showToast(msg) {
+          const toast = document.getElementById("toast");
+          toast.textContent = msg;
+          toast.classList.add("visible");
+          setTimeout(() => toast.classList.remove("visible"), 3400);
+        }
+
+        window.addEventListener("resize", () => {
+          if (isOverview) enterOverview();
+          else updateCameraToStation(currentIndex);
+        });
+
+        let dragState = null;
+        let overviewPan = { x: 0, y: 0 };
+        viewport.addEventListener("pointerdown", (e) => {
+          if (!isOverview || e.target.closest(".station")) return;
+          dragState = { startX: e.clientX - overviewPan.x, startY: e.clientY - overviewPan.y };
+          world.classList.add("no-transition");
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragState) return;
+          overviewPan.x = e.clientX - dragState.startX;
+          overviewPan.y = e.clientY - dragState.startY;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const scale = Math.min((vw * 0.92) / 4800, (vh * 0.86) / 3100);
+          const tx = (vw - 5400 * scale) / 2 + overviewPan.x;
+          const ty = (vh - 3400 * scale) / 2 + overviewPan.y;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(0deg)`;
+        });
+        window.addEventListener("pointerup", () => {
+          if (!dragState) return;
+          dragState = null;
+          world.classList.remove("no-transition");
+        });
+
+        drawFlightPaths();
+        goToStation(0);
+      })();
+    </script>
+  </body>
+</html>
