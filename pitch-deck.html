@@ -348,6 +348,7 @@
         <button id="recordVideoBtn" class="hud-btn" type="button">🎬 تصدير فيديو (WebM)</button>
       </div>
       <div class="hud-group">
+        <button id="openPitchVideoBtn" class="hud-btn primary" type="button" style="background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fde68a;color:#111;">🎥 فيديو الشرح (3 د)</button>
         <a class="hud-btn" href="defense.html">🎓 عرض المذكرة</a>
         <a class="hud-btn" href="index.html">🚀 تجربة MVP</a>
         <button id="downloadHtmlBtn" class="hud-btn" type="button">💾 حفظ HTML</button>
@@ -758,6 +759,18 @@
 
     <div id="toast" class="toast"></div>
 
+    <div id="pitchVideoModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(2,10,8,0.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px;">
+      <div style="width:min(920px,100%);background:#0f172a;border:1.5px solid #34d399;border-radius:18px;padding:16px 18px;box-shadow:0 28px 80px rgba(0,0,0,0.75);color:#f1f5f9;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <strong style="font-size:15px;">🎥 الفيديو التوضيحي لوظائف وأزرار Pitch Deck 1275 (3 دقائق)</strong>
+          <button id="closePitchVideoBtn" type="button" class="hud-btn danger">✕ إغلاق</button>
+        </div>
+        <video id="pitchVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block;">
+          <source src="pitch-deck-demo-3min.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
     <script>
       (function () {
         "use strict";
@@ -1034,6 +1047,15 @@
 
         drawFlightPaths();
         goToStation(0);
+
+        const pvModal = document.getElementById("pitchVideoModal");
+        const pvPlayer = document.getElementById("pitchVideoPlayer");
+        const openPvBtn = document.getElementById("openPitchVideoBtn");
+        const closePvBtn = document.getElementById("closePitchVideoBtn");
+        function closePv() { pvModal.style.display = "none"; pvPlayer?.pause(); }
+        openPvBtn?.addEventListener("click", () => { stopAutoplay(); pvModal.style.display = "flex"; pvPlayer?.play().catch(() => {}); });
+        closePvBtn?.addEventListener("click", closePv);
+        pvModal?.addEventListener("click", (e) => { if (e.target === pvModal) closePv(); });
       })();
     </script>
   </body>
