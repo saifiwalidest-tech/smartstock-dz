@@ -2468,6 +2468,7 @@ function printElement(element, title) {
       </head>
       <body>
         <header class="print-cover">
+          <img src="smartstock-dz-logo.jpg" alt="Dz SmartStock Logo" style="height:60px;width:auto;display:block;margin-bottom:8px;background:#ffffff;border-radius:8px;padding:3px;" />
           <h1>SAIFIDRIDI STOCK DZ</h1>
           <p>${escapeHtml(title)} · تاريخ الطباعة: ${new Date().toLocaleString("ar-DZ")}</p>
         </header>

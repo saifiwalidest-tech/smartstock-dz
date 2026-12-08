@@ -169,6 +169,28 @@ select {
   font-weight: 800;
 }
 
+.brand-logo {
+  display: block;
+  background: #ffffff;
+  border-radius: 10px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.auth-logo {
+  width: 102px;
+  height: auto;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+}
+
+.sidebar-logo {
+  width: 84px;
+  height: auto;
+  padding: 4px 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
 .brand strong,
 .brand small {
   display: block;
