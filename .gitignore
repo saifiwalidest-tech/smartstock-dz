@@ -5,3 +5,7 @@ database/runtime-store.json
 Thumbs.db
 *.log
 .env
+__pycache__/
+*.pyc
+ClaudeAnimationBase/
+animations/

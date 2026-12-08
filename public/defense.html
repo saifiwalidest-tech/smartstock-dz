@@ -649,6 +649,7 @@
         <a href="#slide-1" data-jump="0" style="display:inline-flex;align-items:center;background:#ffffff;padding:3px 7px;border-radius:8px;text-decoration:none;" title="العودة للبداية">
           <img src="smartstock-dz-logo.jpg" alt="Dz SmartStock Logo" style="height:26px;width:auto;display:block;" />
         </a>
+        <button id="openDefenseVideoBtn" class="hud-btn primary" type="button" style="background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fde68a;color:#111;">🎥 فيديو الشرح (3 د)</button>
         <button id="overviewBtn" class="hud-btn" type="button" title="نظرة شاملة على خريطة العرض (O)">🗺️ خريطة العرض</button>
         <button id="toggleIndexBtn" class="hud-btn" type="button" title="فهرس المحطات والروابط المنظمة (M)">📑 فهرس الروابط</button>
         <button id="autoplayBtn" class="hud-btn primary" type="button" title="تشغيل تلقائي كفيديو (P)">▶ تشغيل كفيديو</button>
@@ -1231,6 +1232,18 @@
 
     <div id="toast" class="toast"></div>
 
+    <div id="defenseVideoModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" style="width:min(920px,100%);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <h3 style="margin:0;">🎥 الفيديو التوضيحي لمنصة SmartStock DZ و Pitch Deck 1275 (3 دقائق)</h3>
+          <button id="closeDefenseVideoBtn" class="hud-btn danger" type="button">✕ إغلاق</button>
+        </div>
+        <video id="defenseVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block;">
+          <source src="pitch-deck-demo-3min.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
     <script>
       (function () {
         "use strict";
@@ -1756,6 +1769,15 @@
         const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
         const initialIndex = hashMatch ? Math.max(0, Math.min(stations.length - 1, Number(hashMatch[1]) - 1)) : 0;
         goToStation(initialIndex, false);
+
+        const dvModal = document.getElementById("defenseVideoModal");
+        const dvPlayer = document.getElementById("defenseVideoPlayer");
+        const openDvBtn = document.getElementById("openDefenseVideoBtn");
+        const closeDvBtn = document.getElementById("closeDefenseVideoBtn");
+        function closeDv() { dvModal?.classList.remove("open"); dvPlayer?.pause(); }
+        openDvBtn?.addEventListener("click", () => { stopAutoplay(); dvModal?.classList.add("open"); dvPlayer?.play().catch(() => {}); });
+        closeDvBtn?.addEventListener("click", closeDv);
+        dvModal?.addEventListener("click", (e) => { if (e.target === dvModal) closeDv(); });
       })();
     </script>
   </body>

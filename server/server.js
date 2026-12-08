@@ -518,16 +518,139 @@ function buildOpenApiSpec() {
       },
       "/api/workflows/{id}/advance": { patch: { summary: "Advance or reject a workflow stage" } },
       "/api/predict": { get: { summary: "Compute reorder points with configurable transportRiskFactor" } },
-      "/api/report": { get: { summary: "Generate executive inventory efficiency report" } }
+      "/api/report": { get: { summary: "Generate executive inventory efficiency report" } },
+      "/api/voice/config": { get: { summary: "Get huggingface/speech-to-speech Realtime WebSocket config and tools" } },
+      "/api/voice/tool": { post: { summary: "Execute a Realtime voice tool against SmartStock DZ and ArabAgriTrade" } }
     }
   };
 }
+
+const VOICE_TOOLS_SCHEMA = [
+  {
+    type: "function",
+    name: "smartstock_get_dashboard",
+    description: "الحصول على مؤشرات لوحة القيادة لقيمة المخزون ونسبة الراكد والتنبيهات الحرجة في SmartStock DZ.",
+    parameters: { type: "object", properties: {}, additionalProperties: false }
+  },
+  {
+    type: "function",
+    name: "smartstock_search_parts",
+    description: "البحث عن قطع الغيار أو المواد في SmartStock DZ بالاسم أو الرمز أو تصنيف VED.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string" },
+        ved: { type: "string", enum: ["VITAL", "ESSENTIAL", "DESIRABLE"] }
+      },
+      additionalProperties: false
+    }
+  },
+  {
+    type: "function",
+    name: "smartstock_get_part",
+    description: "جلب التفاصيل الفنية والتنبؤ بنقطة إعادة الطلب وجاهزية BOM لقطعة محددة.",
+    parameters: {
+      type: "object",
+      properties: { code: { type: "string" } },
+      required: ["code"],
+      additionalProperties: false
+    }
+  },
+  {
+    type: "function",
+    name: "smartstock_adjust_stock",
+    description: "تعديل رصيد المخزون لقطعة محددة (استلام RECEIPT أو صرف صيانة MAINTENANCE_USE أو تسوية ADJUSTMENT).",
+    parameters: {
+      type: "object",
+      properties: {
+        code: { type: "string" },
+        movement_type: { type: "string", enum: ["RECEIPT", "MAINTENANCE_USE", "ADJUSTMENT"] },
+        quantity: { type: "number" },
+        notes: { type: "string" }
+      },
+      required: ["code", "movement_type", "quantity"],
+      additionalProperties: false
+    }
+  },
+  {
+    type: "function",
+    name: "smartstock_create_workflow",
+    description: "إنشاء طلب شراء رسمي جديد في مسار الموافقات لقطعة غيار.",
+    parameters: {
+      type: "object",
+      properties: {
+        part_code: { type: "string" },
+        quantity: { type: "integer", minimum: 1 },
+        notes: { type: "string" }
+      },
+      required: ["part_code", "quantity"],
+      additionalProperties: false
+    }
+  },
+  {
+    type: "function",
+    name: "agri_market_prices",
+    description: "الاستعلام عن أسعار السلع الزراعية العربية وأسواق التصدير في منصة ArabAgriTrade (agri2026).",
+    parameters: {
+      type: "object",
+      properties: {
+        commodity: { type: "string", enum: ["dates", "olive_oil", "citrus", "potatoes", "all"] }
+      },
+      required: ["commodity"],
+      additionalProperties: false
+    }
+  },
+  {
+    type: "function",
+    name: "agri_gafta_and_logistics",
+    description: "الحصول على شروط GAFTA (0% رسوم) وممرات الشحن المبرد ونظام الضمان Escrow من ArabAgriTrade.",
+    parameters: {
+      type: "object",
+      properties: {
+        topic: { type: "string", enum: ["gafta", "cold_chain", "escrow"] }
+      },
+      required: ["topic"],
+      additionalProperties: false
+    }
+  }
+];
+
+const AGRI_DATA = {
+  dates: {
+    commodity: "تمور دقلة نور الجزائرية",
+    markets: [
+      { market: "الإمارات (دبي)", priceUsdPerTon: "2750-2900", note: "هامش ربحي يتجاوز 20% مقارنة بأسعار بسكرة" },
+      { market: "المملكة العربية السعودية", priceUsdPerTon: "2600", note: "طلب مرتفع لموسم الضيافة" }
+    ],
+    corridor: "شحن بحري مبرد 40 قدم (+4°C) من ميناء الجزائر/جنجن إلى جبل علي (12-14 يوماً)"
+  },
+  olive_oil: {
+    commodity: "زيت زيتون بكر ممتاز",
+    markets: [
+      { origin: "تونس (صفاقس وقبلي)", priceUsdPerTon: "7400-7800", note: "الشملالي والشيشي العضوي حموضة < 0.28%" },
+      { origin: "الجزائر (تيزي وزو وبجاية)", priceUsdPerTon: "7200", note: "فليكسي تانك معفى جمركياً (GAFTA)" },
+      { origin: "المغرب (سهل مكناس)", priceUsdPerTon: "7550", note: "البيشولين المعصور على البارد" }
+    ]
+  },
+  citrus: {
+    commodity: "الموالح والبرتقال",
+    corridor: "ميناء دمياط / الإسكندرية -> ميناء جدة الإسلامي (3-4 أيام إبحار)",
+    packaging: "كرتون تلسكوبي 15 كغ مهوى على طبالي ISPM-15 (+3°C إلى +5°C)"
+  },
+  potatoes: {
+    commodity: "البطاطس",
+    note: "بورصة الأسعار الزراعية العربية للمقارنة بين مصر والجزائر والمغرب والسعودية مع شحن مبرد (+4°C إلى +6°C)."
+  }
+};
 
 function sendJson(response, statusCode, payload) {
   const body = JSON.stringify(payload, null, 2);
   response.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
   });
   response.end(body);
 }
@@ -626,6 +749,15 @@ function createAppServer(options = {}) {
     const pathname = url.pathname;
 
     try {
+      if (request.method === "OPTIONS" && pathname.startsWith("/api/")) {
+        response.writeHead(204, {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type"
+        });
+        return response.end();
+      }
+
       if (pathname === "/api/health" && request.method === "GET") {
         return sendJson(response, 200, {
           status: "ok",
@@ -905,6 +1037,173 @@ function createAppServer(options = {}) {
             risk: part.riskColor
           }))
         });
+      }
+
+      if (pathname === "/api/voice/config" && request.method === "GET") {
+        return sendJson(response, 200, {
+          service: "smartstock-dz",
+          realtimeWsUrl: process.env.SPEECH_TO_SPEECH_URL || "ws://127.0.0.1:8765/v1/realtime",
+          linkedServices: {
+            smartstock: "SAIFIDRIDI STOCK DZ",
+            agri2026: "https://didadod.github.io/agri2026/"
+          },
+          tools: VOICE_TOOLS_SCHEMA
+        });
+      }
+
+      if (pathname === "/api/voice/tool" && request.method === "POST") {
+        const input = await readJsonBody(request);
+        const toolName = String(input.name || "").trim();
+        const args = input.arguments && typeof input.arguments === "object" ? input.arguments : {};
+
+        if (toolName === "smartstock_get_dashboard") {
+          const dashboard = buildDashboardPayload();
+          return sendJson(response, 200, {
+            ok: true,
+            output: {
+              kpis: dashboard.kpis,
+              criticalAlerts: dashboard.predictions
+                .filter((item) => ["CRITICAL", "HIGH"].includes(item.alertLevel))
+                .slice(0, 8),
+              workflowsCount: dashboard.workflows.length
+            }
+          });
+        }
+
+        if (toolName === "smartstock_search_parts") {
+          const q = String(args.query || "").trim().toLowerCase();
+          const ved = String(args.ved || "").trim().toUpperCase();
+          const list = classifyAbcVed(store.parts).filter((part) => {
+            const matchQ =
+              !q ||
+              part.code.toLowerCase().includes(q) ||
+              (part.name || "").toLowerCase().includes(q) ||
+              (part.arabicName || "").toLowerCase().includes(q) ||
+              (part.system || "").toLowerCase().includes(q);
+            const matchVed = !ved || part.vedClass === ved;
+            return matchQ && matchVed;
+          });
+          return sendJson(response, 200, {
+            ok: true,
+            output: {
+              count: list.length,
+              parts: list.slice(0, 12).map((p) => ({
+                code: p.code,
+                name: p.arabicName || p.name,
+                currentStock: p.currentStock,
+                safetyStock: p.safetyStock,
+                matrixClass: p.matrixClass,
+                riskColor: p.riskColor,
+                unitPrice: p.unitPrice
+              }))
+            }
+          });
+        }
+
+        if (toolName === "smartstock_get_part") {
+          const code = String(args.code || "").trim().toUpperCase();
+          const part = classifyAbcVed(store.parts).find((p) => p.code.toUpperCase() === code);
+          if (!part) return sendJson(response, 404, { ok: false, error: "Part not found" });
+          return sendJson(response, 200, {
+            ok: true,
+            output: {
+              part,
+              prediction: predictReorderPoint(part),
+              bomReadiness: computeBomReadiness(part, store.parts)
+            }
+          });
+        }
+
+        if (toolName === "smartstock_adjust_stock") {
+          const code = String(args.code || "").trim().toUpperCase();
+          const part = store.parts.find((p) => p.code.toUpperCase() === code);
+          if (!part) return sendJson(response, 404, { ok: false, error: "Part not found" });
+          const movementType = String(args.movement_type || "ADJUSTMENT").toUpperCase();
+          const delta = Number(args.quantity ?? 0);
+          if (!Number.isFinite(delta)) return sendJson(response, 400, { ok: false, error: "Invalid quantity" });
+
+          if (movementType === "MAINTENANCE_USE") {
+            part.currentStock = Math.max(0, part.currentStock - Math.abs(delta));
+          } else if (movementType === "RECEIPT") {
+            part.currentStock = Math.max(0, part.currentStock + Math.abs(delta));
+          } else {
+            part.currentStock = Math.max(0, part.currentStock + delta);
+          }
+
+          store.movements.unshift({
+            id: `MOV-${Date.now().toString(36).toUpperCase()}`,
+            partCode: part.code,
+            movementType,
+            quantity: delta,
+            resultingStock: part.currentStock,
+            notes: args.notes || "تعديل عبر المساعد الصوتي",
+            createdAt: new Date().toISOString()
+          });
+          store.movements = store.movements.slice(0, 200);
+          saveStore(storeFile, store);
+
+          const classifiedPart = classifyAbcVed(store.parts).find((p) => p.code === part.code);
+          return sendJson(response, 200, {
+            ok: true,
+            output: { part: classifiedPart, prediction: predictReorderPoint(classifiedPart) }
+          });
+        }
+
+        if (toolName === "smartstock_create_workflow") {
+          const partCode = String(args.part_code || "").trim().toUpperCase();
+          const part = store.parts.find((p) => p.code.toUpperCase() === partCode);
+          if (!part) return sendJson(response, 404, { ok: false, error: "Referenced part not found" });
+          const quantity = Math.max(1, Number(args.quantity || 1));
+          const wf = {
+            id: `WF-${1000 + store.workflows.length + 1}`,
+            partCode: part.code,
+            partName: part.arabicName || part.name,
+            quantity,
+            estimatedCost: quantity * Number(part.unitPrice || 0),
+            supplierId: part.supplierId,
+            status: "REQUESTED",
+            requestedBy: "VOICE_AGENT",
+            notes: args.notes || "طلب شراء عبر المساعد الصوتي speech-to-speech",
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          };
+          store.workflows.unshift(wf);
+          saveStore(storeFile, store);
+          return sendJson(response, 200, { ok: true, output: wf });
+        }
+
+        if (toolName === "agri_market_prices") {
+          const commodity = String(args.commodity || "all").toLowerCase();
+          return sendJson(response, 200, {
+            ok: true,
+            output: commodity === "all" ? AGRI_DATA : AGRI_DATA[commodity] || { error: "Unknown commodity" }
+          });
+        }
+
+        if (toolName === "agri_gafta_and_logistics") {
+          const topic = String(args.topic || "gafta").toLowerCase();
+          const info = {
+            gafta: {
+              agreement: "GAFTA",
+              duty: "0% رسوم جمركية عند توفر شهادة المنشأ العربية الموحدة",
+              docs: ["شهادة المنشأ العربية", "شهادة الصحة النباتية", "تحليل متبقيات المبيدات", "تصريح SFDA / فسح"]
+            },
+            cold_chain: {
+              corridors: [
+                "الجزائر / جنجن -> جبل علي (+4°C، 12-14 يوماً)",
+                "دمياط / الإسكندرية -> جدة الإسلامي (+3°C إلى +5°C، 3-4 أيام)",
+                "الجزائر <-> تونس (نقل بري مبرد IoT)"
+              ]
+            },
+            escrow: {
+              mechanism: "الضمان المالي الذكي Escrow",
+              rule: "يُحجز المبلغ ولا يُحرر للمورد إلا بعد الفحص المخبري للعينة بميناء الاستلام"
+            }
+          };
+          return sendJson(response, 200, { ok: true, output: info[topic] || info.gafta });
+        }
+
+        return sendJson(response, 400, { ok: false, error: `Unknown tool: ${toolName}` });
       }
 
       return serveStatic(response, pathname);

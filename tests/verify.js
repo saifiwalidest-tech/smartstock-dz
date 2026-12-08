@@ -21,7 +21,8 @@ async function runTests() {
     "server/server.js",
     "public/app.js",
     "public/drawings.js",
-    "public/cad3d.js"
+    "public/cad3d.js",
+    "public/voice-agent.js"
   ];
   for (const rel of jsFiles) {
     execFileSync(process.execPath, ["--check", path.join(ROOT, rel)]);
@@ -197,6 +198,32 @@ async function runTests() {
     const logoRes = await fetch(`${baseUrl}/smartstock_dz_logo.svg`);
     assert.equal(logoRes.status, 200);
     assert.ok((logoRes.headers.get("content-type") || "").includes("image/svg+xml"));
+
+    const voiceCfgRes = await fetch(`${baseUrl}/api/voice/config`);
+    assert.equal(voiceCfgRes.status, 200);
+    const voiceCfg = await voiceCfgRes.json();
+    assert.ok(voiceCfg.realtimeWsUrl.includes("/v1/realtime"));
+    assert.ok(Array.isArray(voiceCfg.tools) && voiceCfg.tools.length >= 6);
+
+    const voiceSmartToolRes = await fetch(`${baseUrl}/api/voice/tool`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "smartstock_get_dashboard", arguments: {} })
+    });
+    assert.equal(voiceSmartToolRes.status, 200);
+    const voiceSmartTool = await voiceSmartToolRes.json();
+    assert.equal(voiceSmartTool.ok, true);
+    assert.ok(voiceSmartTool.output.kpis.partsCount >= SEED_PARTS.length);
+
+    const voiceAgriToolRes = await fetch(`${baseUrl}/api/voice/tool`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "agri_market_prices", arguments: { commodity: "dates" } })
+    });
+    assert.equal(voiceAgriToolRes.status, 200);
+    const voiceAgriTool = await voiceAgriToolRes.json();
+    assert.equal(voiceAgriTool.ok, true);
+    assert.ok(voiceAgriTool.output.commodity.includes("دقلة نور"));
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(tempDir, { recursive: true, force: true });
