@@ -26,6 +26,18 @@
           </div>
         </div>
 
+        <div class="auth-guide-bar">
+          <div class="auth-guide-head">
+            <strong>🎬 تعرّف على وظائف وأزرار المنصة في 4 دقائق (صوت أنثوي جزائري بالعربية الفصحى)</strong>
+            <button id="toggleAuthGuideBtn" class="mini-button" type="button">إخفاء الفيديو</button>
+          </div>
+          <div id="authGuideVideoWrap" class="auth-guide-video-wrap">
+            <video id="authGuideVideoPlayer" controls playsinline preload="metadata">
+              <source src="smartstock-dz-explainer-4min.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+
         <div class="auth-tabs">
           <button class="auth-tab active" data-auth-tab="login">دخول</button>
           <button class="auth-tab" data-auth-tab="manager">تسجيل مدير شركة</button>
@@ -67,7 +79,8 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
           <a class="secondary-button" href="defense.html" style="text-decoration:none; padding:8px 12px; font-size:13px;">🎓 عرض مناقشة المذكرة (Prezi)</a>
           <a class="secondary-button" href="pitch-deck.html" style="text-decoration:none; padding:8px 12px; font-size:13px;">🚀 Pitch Deck 1275</a>
-          <button class="secondary-button js-open-smartstock-video" type="button" style="padding:8px 12px; font-size:13px;">🎥 فيديو الشرح (3 د)</button>
+          <button class="primary-button js-open-smartstock-guide" type="button" style="padding:8px 12px; font-size:13px;">🎬 دليل المنصة (4 د)</button>
+          <button class="secondary-button js-open-smartstock-video" type="button" style="padding:8px 12px; font-size:13px;">🎥 فيديو 1275 (3 د)</button>
         </div>
       </div>
     </section>
@@ -115,12 +128,46 @@
         <div class="top-actions">
           <a class="secondary-button" href="defense.html" style="text-decoration:none;">🎓 عرض المذكرة (Prezi)</a>
           <a class="secondary-button" href="pitch-deck.html" style="text-decoration:none;">🚀 Pitch Deck 1275</a>
-          <button class="secondary-button js-open-smartstock-video" type="button">🎥 فيديو الشرح (3 د)</button>
+          <button class="secondary-button js-open-smartstock-guide" type="button">🎬 دليل المنصة (4 د)</button>
+          <button class="secondary-button js-open-smartstock-video" type="button">🎥 فيديو 1275 (3 د)</button>
           <button id="printInterfaceBtn" class="secondary-button">طباعة الواجهة</button>
           <button id="printContentBtn" class="secondary-button">طباعة المحتوى</button>
           <button id="exportReportBtn" class="primary-button">تصدير التقرير</button>
         </div>
       </header>
+
+      <section id="platformGuideBanner" class="platform-guide-banner" aria-label="الفيديو التوضيحي لوظائف المنصة">
+        <div class="platform-guide-header">
+          <div class="platform-guide-title">
+            <h2>🎬 الدليل التوضيحي الشامل لوظائف وأزرار المنصة (4 دقائق)</h2>
+            <p>شرح صوتي باللغة العربية الفصحى وبصوت أنثوي جزائري لجميع أقسام المنصة وأزرارها خطوة بخطوة.</p>
+          </div>
+          <div class="platform-guide-actions">
+            <button class="secondary-button js-open-smartstock-guide" type="button">⛶ تكبير في نافذة</button>
+            <button id="togglePlatformGuideBtn" class="secondary-button" type="button" aria-expanded="true">إخفاء الفيديو</button>
+          </div>
+        </div>
+        <div id="platformGuideBody" class="platform-guide-body">
+          <video id="platformTopVideoPlayer" class="platform-guide-video" controls playsinline preload="metadata">
+            <source src="smartstock-dz-explainer-4min.mp4" type="video/mp4" />
+          </video>
+          <div class="platform-guide-chapters">
+            <div class="platform-guide-chapters-title">الانتقال السريع لفصول الشرح:</div>
+            <div class="platform-guide-chapter-grid">
+              <button class="guide-chapter-btn" type="button" data-seek="0"><small>0:00</small> 1. المقدمة وهوية المنصة</button>
+              <button class="guide-chapter-btn" type="button" data-seek="22.77"><small>0:23</small> 2. شاشة الدخول والتسجيل</button>
+              <button class="guide-chapter-btn" type="button" data-seek="49.73"><small>0:50</small> 3. الأدوار السبعة والطباعة</button>
+              <button class="guide-chapter-btn" type="button" data-seek="77.84"><small>1:18</small> 4. لوحة القيادة والتنبيهات</button>
+              <button class="guide-chapter-btn" type="button" data-seek="102.10"><small>1:42</small> 5. الكتالوج ودورة الحياة</button>
+              <button class="guide-chapter-btn" type="button" data-seek="125.61"><small>2:06</small> 6. المشتريات وExcel والجرد</button>
+              <button class="guide-chapter-btn" type="button" data-seek="145.38"><small>2:25</small> 7. مصفوفة ABC-VED</button>
+              <button class="guide-chapter-btn" type="button" data-seek="162.10"><small>2:42</small> 8. سجل القطع والرصيد (+/-)</button>
+              <button class="guide-chapter-btn" type="button" data-seek="180.94"><small>3:01</small> 9. النافذة 2D / 3D CAD</button>
+              <button class="guide-chapter-btn" type="button" data-seek="211.13"><small>3:31</small> 10. الموافقات والمساعد الصوتي</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="dashboard" class="view active">
         <div class="kpi-grid">
@@ -539,11 +586,11 @@
     <div id="smartstockVideoModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,10,8,0.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px;">
       <div style="width:min(920px,100%);background:#0b1d1a;border:1.5px solid #34d399;border-radius:18px;padding:16px 18px;box-shadow:0 28px 80px rgba(0,0,0,0.75);color:#f1f5f9;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-          <strong style="font-size:15px;">🎥 الفيديو التوضيحي لمنصة SmartStock DZ و Pitch Deck 1275 (3 دقائق)</strong>
+          <strong id="smartstockVideoModalTitle" style="font-size:15px;">🎬 الدليل التوضيحي لوظائف وأزرار منصة SmartStock DZ (4 دقائق)</strong>
           <button id="closeSmartstockVideoBtn" type="button" class="secondary-button" style="padding:6px 12px;">✕ إغلاق</button>
         </div>
         <video id="smartstockVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block;">
-          <source src="pitch-deck-demo-3min.mp4" type="video/mp4" />
+          <source id="smartstockVideoSource" src="smartstock-dz-explainer-4min.mp4" type="video/mp4" />
         </video>
       </div>
     </div>
@@ -551,14 +598,85 @@
     <script>
       (function(){
         var modal = document.getElementById("smartstockVideoModal");
+        var modalTitle = document.getElementById("smartstockVideoModalTitle");
         var player = document.getElementById("smartstockVideoPlayer");
         var closeBtn = document.getElementById("closeSmartstockVideoBtn");
+        var topVideo = document.getElementById("platformTopVideoPlayer");
+        var authVideo = document.getElementById("authGuideVideoPlayer");
+
+        function openModalVideo(src, title) {
+          if (topVideo) topVideo.pause();
+          if (authVideo) authVideo.pause();
+          if (modalTitle && title) modalTitle.textContent = title;
+          if (player && src && player.getAttribute("data-src") !== src) {
+            player.setAttribute("data-src", src);
+            player.src = src;
+            player.load();
+          }
+          if (modal) modal.style.display = "flex";
+          if (player) player.play().catch(function(){});
+        }
+
         function closeV(){ if(modal){ modal.style.display="none"; } if(player){ player.pause(); } }
+        document.querySelectorAll(".js-open-smartstock-guide").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            openModalVideo("smartstock-dz-explainer-4min.mp4", "🎬 الدليل التوضيحي لوظائف وأزرار منصة SmartStock DZ (4 دقائق)");
+          });
+        });
         document.querySelectorAll(".js-open-smartstock-video").forEach(function(btn){
-          btn.addEventListener("click", function(){ if(modal){ modal.style.display="flex"; } if(player){ player.play().catch(function(){}); } });
+          btn.addEventListener("click", function(){
+            openModalVideo("pitch-deck-demo-3min.mp4", "🎥 الفيديو التوضيحي لمنصة SmartStock DZ و Pitch Deck 1275 (3 دقائق)");
+          });
         });
         if(closeBtn) closeBtn.addEventListener("click", closeV);
         if(modal) modal.addEventListener("click", function(e){ if(e.target===modal) closeV(); });
+
+        var guideBody = document.getElementById("platformGuideBody");
+        var toggleGuideBtn = document.getElementById("togglePlatformGuideBtn");
+        var GUIDE_KEY = "smartstock_top_guide_collapsed";
+        function applyGuideCollapsed(collapsed) {
+          if (!guideBody || !toggleGuideBtn) return;
+          guideBody.classList.toggle("collapsed", collapsed);
+          toggleGuideBtn.setAttribute("aria-expanded", String(!collapsed));
+          toggleGuideBtn.textContent = collapsed ? "إظهار الفيديو" : "إخفاء الفيديو";
+          if (collapsed && topVideo) topVideo.pause();
+        }
+        try {
+          if (localStorage.getItem(GUIDE_KEY) === "1") applyGuideCollapsed(true);
+        } catch (e) {}
+        if (toggleGuideBtn) {
+          toggleGuideBtn.addEventListener("click", function(){
+            var next = !guideBody.classList.contains("collapsed");
+            applyGuideCollapsed(next);
+            try { localStorage.setItem(GUIDE_KEY, next ? "1" : "0"); } catch (e) {}
+          });
+        }
+
+        document.querySelectorAll(".guide-chapter-btn").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var t = Number(btn.getAttribute("data-seek") || 0);
+            document.querySelectorAll(".guide-chapter-btn").forEach(function(b){ b.classList.remove("active"); });
+            btn.classList.add("active");
+            if (guideBody && guideBody.classList.contains("collapsed")) {
+              applyGuideCollapsed(false);
+            }
+            if (topVideo) {
+              topVideo.currentTime = t;
+              topVideo.play().catch(function(){});
+            }
+          });
+        });
+
+        var authWrap = document.getElementById("authGuideVideoWrap");
+        var toggleAuthBtn = document.getElementById("toggleAuthGuideBtn");
+        if (toggleAuthBtn && authWrap) {
+          toggleAuthBtn.addEventListener("click", function(){
+            var hidden = authWrap.style.display === "none";
+            authWrap.style.display = hidden ? "block" : "none";
+            toggleAuthBtn.textContent = hidden ? "إخفاء الفيديو" : "عرض الفيديو";
+            if (!hidden && authVideo) authVideo.pause();
+          });
+        }
       })();
     </script>
 

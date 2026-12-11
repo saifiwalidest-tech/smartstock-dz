@@ -44,10 +44,14 @@ async function runTests() {
     "cad3dModalViewport",
     "downloadStepBtn",
     "modalTabBom",
+    "platformGuideBanner",
+    "platformTopVideoPlayer",
     "toastStack"
   ]) {
     assert.ok(html.includes(`id="${requiredId}"`), `Missing element #${requiredId} in index.html`);
   }
+  assert.ok(html.includes("smartstock-dz-explainer-4min.mp4"), "4-min explainer video must be linked in index.html");
+  assert.ok(fs.existsSync(path.join(ROOT, "public", "smartstock-dz-explainer-4min.mp4")), "Missing smartstock-dz-explainer-4min.mp4");
   assert.ok(html.includes('<script src="cad3d.js"></script>'), "cad3d.js must be loaded in index.html");
 
   const drawingsJs = fs.readFileSync(path.join(ROOT, "public", "drawings.js"), "utf8");

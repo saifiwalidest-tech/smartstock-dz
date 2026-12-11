@@ -707,6 +707,8 @@ function serveStatic(response, pathname) {
       ".step": "application/step; charset=utf-8",
       ".stp": "application/step; charset=utf-8",
       ".glb": "model/gltf-binary",
+      ".mp4": "video/mp4",
+      ".webm": "video/webm",
       ".txt": "text/plain; charset=utf-8"
     };
 
